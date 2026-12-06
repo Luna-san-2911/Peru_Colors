@@ -1,23 +1,8 @@
+# This source file is staged by scripts/prepare_app.R. Only Shiny is needed at runtime.
 library(shiny)
-library(ggplot2)
-library(patchwork)
-library(colorspace)
-library(farver)
-library(scales)
-for(f in c("palettes","colours","theme","simulate_data","plots"))
-  source(file.path("lib",paste0(f,".R")),local=TRUE)
-validate_catalog(curated_palettes)
-demo <- !length(curated_palettes)
-catalog <- if(demo) demo_palettes else curated_palettes
+source("catalog.R",local=TRUE)
 palette_types <- unique(vapply(catalog,function(p)p$type,character(1)))
 type_choices <- setNames(palette_types,unname(type_names[palette_types]))
-swatch <- function(c,gradient=FALSE) {
-  if(gradient) tags$div(class="gradient-strip",
-    style=paste0("background:linear-gradient(90deg,",paste(c,collapse=","),");"),
-    role="img","aria-label"="Gradient palette")
-  else tags$div(class="swatch-strip",lapply(c,function(x)
-    tags$div(class="swatch",style=paste0("background:",x),title=x,"aria-label"=x)))
-}
 copy_button <- function(id,label="Copy") tags$button(type="button",class="copy-button",
   "data-copy-target"=id,label)
 ui <- fluidPage(
@@ -26,24 +11,25 @@ ui <- fluidPage(
     tags$header(class="intro",
       tags$div(class="eyebrow","PERU COLORS / SCIENTIFIC PALETTES"),
       tags$h1("Colors of ",tags$span(class="accent-text","Peru")),
-      tags$p("A curated collection of scientific color palettes inspired by Peruvian landscapes and culture."),
+      tags$p("Colorblind-friendly scientific palettes inspired by Peruvian landscapes and culture."),
       tags$a(href="https://github.com/Luna-san-2911/Peru_Colors","GitHub repository"),
-      if(demo) tags$p(class="notice","Development preview. These test palettes are not part of the curated collection.")),
+      if(demo) tags$p(class="notice",id="demo_notice",
+        "Development preview only. These fixtures are not approved or curated Peruvian palettes.")),
     tags$section(class="panel controls",
       tags$div(class="control-grid",
         selectInput("type","Palette category",choices=type_choices,selectize=FALSE),
         uiOutput("count_control"),uiOutput("palette_control"))),
-    tags$section(class="panel gallery-panel",uiOutput("palette_header"),
-      uiOutput("swatches"),
-      tags$div(class="figure",plotOutput("gallery",height="auto",width="100%")),
-      tags$p(class="muted","Simulated data. All panels are generated in ggplot2.")),
+    tags$section(class="panel gallery-panel",
+      uiOutput("palette_header"),uiOutput("swatches"),
+      tags$div(class="figure",uiOutput("gallery")),
+      tags$p(class="muted","Simulated data. All panels were generated in ggplot2."),
+      uiOutput("figure_link")),
     tags$section(class="panel",tags$h2("Use in ggplot2"),
-      tags$p(class="muted","Add this scale to your plot with +. The code uses the same curated colors displayed above."),
+      tags$p(class="muted","Add this scale to your plot with +. The code uses the colors displayed above."),
       tags$div(class="code-header",tags$span("R"),copy_button("r_code","Copy R code")),
       verbatimTextOutput("r_code"),uiOutput("ordered_ui")),
     tags$section(class="panel",tags$h2("Color codes"),
-      tags$div(class="code-header",tags$span("HEX / RGB / HSL"),copy_button("colour_codes","Copy codes")),
-      verbatimTextOutput("colour_codes")),
+      uiOutput("colour_table")),
     tags$footer("Peru Colors | Reproducible scientific color previews")))
 server <- function(input,output,session) {
   eligible_type <- reactive({req(input$type);Filter(function(p)p$type==input$type,catalog)})
@@ -51,9 +37,9 @@ server <- function(input,output,session) {
     p <- eligible_type()
     if(input$type!="categorical") return(NULL)
     n <- sort(unique(vapply(p,function(x)length(x$colours),integer(1))))
-    selected <- isolate(input$count)
-    if(is.null(selected)||!selected %in% as.character(n)) selected <- n[1]
-    selectInput("count","Number of colors",choices=n,selected=selected,selectize=FALSE)
+    choice <- isolate(input$count)
+    if(is.null(choice)||!choice %in% as.character(n)) choice <- n[1]
+    selectInput("count","Number of colors",choices=n,selected=choice,selectize=FALSE)
   })
   eligible <- reactive({
     p <- eligible_type()
@@ -69,41 +55,53 @@ server <- function(input,output,session) {
     p <- eligible(); req(length(p)>0)
     ids <- vapply(p,function(x)x$id,character(1))
     names(ids) <- vapply(p,function(x)x$name,character(1))
-    selected <- isolate(input$palette)
-    if(is.null(selected)||!selected %in% ids) selected <- ids[1]
-    selectInput("palette","Palette",choices=ids,selected=selected,selectize=FALSE)
+    choice <- isolate(input$palette)
+    if(is.null(choice)||!choice %in% ids) choice <- ids[1]
+    selectInput("palette","Palette",choices=ids,selected=choice,selectize=FALSE)
   })
   selected <- reactive({
     p <- eligible(); req(length(p)>0)
-    ids <- vapply(p,function(x)x$id,character(1))
-    idx <- match(input$palette,ids)
+    idx <- match(input$palette,vapply(p,function(x)x$id,character(1)))
     if(!length(idx)||is.na(idx)) idx <- 1L
     p[[idx]]
   })
   output$palette_header <- renderUI({
     p <- selected()
     tags$div(tags$h2(p$name),tags$p(class="muted",p$inspiration),
-      if(!demo) tags$p(class="status","Colorblind-friendly | Passed project accessibility screening and human review."))
+      if(!demo) tags$p(class="status","Passed project accessibility screening and human review."),
+      if(!demo && nzchar(p$source)) tags$p(class="muted",p$source,
+        if(nzchar(p$source_url)) tags$a(href=p$source_url," Source",target="_blank",rel="noopener noreferrer")),
+      if(!demo && nzchar(p$attribution)) tags$p(class="muted",p$attribution))
   })
   output$swatches <- renderUI({
-    p <- selected(); is_grad <- p$type %in% c("sequential","diverging")
-    swatch(p$colours,is_grad)
+    p <- selected()
+    tags$img(class="palette-strip",src=p$swatch_path,alt=paste(p$name,"color swatches"))
   })
-  output$gallery <- renderPlot({
-    p <- selected(); print(make_gallery(p$type,p$colours))
-  },width=1050,height=function() round(1050*gallery_dimensions(selected()$type)["height"]/183),
-    res=146,bg="white")
-  output$r_code <- renderText(scale_code(selected()))
+  output$gallery <- renderUI({
+    p <- selected()
+    tags$img(src=p$figure_path,alt=paste(p$name,"composite gallery of",p$type,"plots"),
+      width="100%",loading="eager")
+  })
+  output$figure_link <- renderUI({
+    p <- selected()
+    tags$a(href=p$figure_path,download=basename(p$figure_path),class="download-link","Download composite SVG")
+  })
+  output$r_code <- renderText(selected()$r_code)
   output$ordered_ui <- renderUI({
-    code <- ordered_code(selected())
+    code <- selected()$ordered_code
     if(is.null(code)) return(NULL)
     tags$div(tags$p("For four ordered factor levels (as in the factorial barplot):"),
       tags$div(class="code-header",tags$span("R"),copy_button("ordered_code","Copy ordered scale")),
       tags$pre(id="ordered_code",code))
   })
-  output$colour_codes <- renderText({
-    d <- format_colours(selected()$colours)
-    paste(c("HEX | RGB | HSL",apply(d,1,paste,collapse=" | ")),collapse="\n")
+  output$colour_table <- renderUI({
+    p <- selected(); d <- p$codes
+    tags$div(class="code-table",
+      lapply(names(d),function(fmt) {
+        id <- paste0("codes_",tolower(fmt))
+        tags$div(class="code-column",tags$div(class="code-header",tags$span(fmt),
+          copy_button(id,paste("Copy",fmt))),tags$pre(id=id,paste(d[[fmt]],collapse="\n")))
+      }))
   })
 }
 shinyApp(ui,server)

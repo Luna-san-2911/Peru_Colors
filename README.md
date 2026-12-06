@@ -2,13 +2,15 @@
 
 *Colorblind-friendly scientific palettes inspired by the natural and cultural diversity of Peru.*
 
-A collection of curated colors for scientific figures, particularly genomics and biology. Each palette will include one composite ggplot2 gallery, HEX codes and a copy-ready ggplot2 scale. No R package or user data upload is required.
+A curated collection of scientific colors for biology and genomics. Each palette has one composite ggplot2 gallery, color codes and copy-ready ggplot2 scales. No R package or data upload is required.
 
-**Status:** foundation in development. The curated catalog is intentionally empty. The explorer contains clearly labeled test fixtures only until we approve the first palettes.
+**Status:** software foundation. The production catalog is intentionally empty. Development fixtures are not published or represented as approved palettes.
 
 ## Explorer
 
-The browser-based Shiny explorer will be available after GitHub Pages is enabled and the Publish explorer workflow is run from main. It uses built-in simulated data only. Select a category, the number of colors (categorical only), and a palette. Every plot for that category is shown together; the matching scale and HEX/RGB/HSL codes are below it. Each curated palette has exactly one colorblind-friendly version. Accessibility simulations are used internally during curation, not displayed as alternate palettes.
+[Open the Peru Colors Explorer](https://luna-san-2911.github.io/Peru_Colors/) (available after the first approved collection is published).
+
+Select a category, number of colors (categorical only), and palette. All panels for that category appear in one figure, followed by copy-ready R code and HEX/RGB/HSL values. The explorer displays the exact pre-rendered SVG used in this README. Every curated palette has one colorblind-friendly version; simulations are internal quality control only.
 
 <!-- BEGIN GENERATED PALETTES -->
 ## Categorical
@@ -28,24 +30,32 @@ The browser-based Shiny explorer will be available after GitHub Pages is enabled
 *Curated palettes coming soon.*
 <!-- END GENERATED PALETTES -->
 
-## Reproduce the gallery
+## Development
 
-From the repository root, run:
+Run from the repository root:
 
     Rscript scripts/install.R
-    Rscript tests/smoke.R
+    Rscript scripts/accessibility_report.R
     Rscript scripts/generate_gallery.R --demo
-    Rscript -e 'shiny::runApp("app")'
+    Rscript tests/smoke.R
+    Rscript scripts/prepare_app.R --demo
+    Rscript -e 'shiny::runApp("build/explorer")'
 
-The test galleries are written to build/demo. To generate the real README gallery after adding and approving palettes in app/lib/palettes.R:
+The six fixtures and internal accessibility reports are generated under build/. Export a local browser-based demo using:
+
+    Rscript scripts/export_app.R --demo
+    python3 -m http.server 8765 --directory build/site
+
+Open http://localhost:8765 in a modern browser. The staged app loads only Shiny; all plotting, color conversion and validation run before export.
+
+## Adding approved palettes
+
+Add records to app/lib/palettes.R with provenance and human approval, then run:
 
     Rscript scripts/generate_gallery.R
 
-Commit the generated SVGs and README. The gallery and explorer share the R plotting functions and simulations. Export the browser app locally using:
+Commit the generated figures/catalog.R, SVGs and README. The build manifest records source fingerprints, asset checksums and package versions. Regenerate after changing a palette or plotting code. The public export rejects an empty, unapproved or stale catalog and never includes demo fixtures.
 
-    Rscript scripts/export_app.R
-    Rscript -e 'httpuv::runStaticServer("build/site")'
+After enabling GitHub Pages (Settings > Pages > GitHub Actions), run Publish explorer from main. PR checks render the demo galleries, report accessibility metrics, test the native Shiny server, and verify palette switching in Chromium.
 
-For GitHub hosting, set Settings > Pages > Build and deployment > Source to GitHub Actions, then run Publish explorer from main. The workflow is deliberately manual during curation. The separate check workflow builds and tests every fixture and exports a browser artifact on pull requests; a successful export does not itself prove browser runtime compatibility.
-
-See [Design and curation guidelines](DESIGN.md) for the figure inventory, typography, accessibility screen, and app style.
+See [Design and curation guidelines](DESIGN.md) for figure standards and curation.

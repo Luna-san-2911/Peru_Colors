@@ -3,8 +3,8 @@ manual <- function(colours,levels=NULL) {
   if(!is.null(levels)) colours <- setNames(colours,levels)
   scale_colour_manual(values=colours,aesthetics=c("colour","fill"),na.value="#666666")
 }
-gradient <- function(colours,diverging=FALSE) {
-  scale_colour_gradientn(colours=colours,aesthetics=c("colour","fill"),
+gradient <- function(colours,diverging=FALSE,limits=NULL) {
+  scale_colour_gradientn(colours=colours,aesthetics=c("colour","fill"),limits=limits,space="Lab",
     rescaler=if(diverging) scales::rescale_mid else scales::rescale)
 }
 pbase <- function(data=NULL,mapping=aes(),title=NULL,x=NULL,y=NULL) {
@@ -12,7 +12,8 @@ pbase <- function(data=NULL,mapping=aes(),title=NULL,x=NULL,y=NULL) {
 }
 stat_plots <- function(colours) {
   n <- length(colours); g <- groups(n); d <- group_data(n)
-  pca <- pbase(d$points,aes(x,y,colour=group),"PCA","PC1","PC2")+
+  pca <- pbase(d$points,aes(x,y,colour=group),"PCA",
+    sprintf("PC1 (%.1f%%)",d$pca_variance[1]),sprintf("PC2 (%.1f%%)",d$pca_variance[2]))+
     geom_point(size=.7,alpha=.9)+manual(colours,g)+
     guides(colour=guide_legend(override.aes=list(size=1.8,alpha=1)))+
     theme(legend.position="bottom",legend.title=element_blank())
@@ -75,13 +76,24 @@ sequential_plots <- function(colours,n_coverage=25000L,rasterize=identity) {
     geom_errorbar(aes(ymin=mean-se,ymax=mean+se,group=dose),width=.14,position=pd,linewidth=lw(.5))+
     scale_fill_manual(values=gradient_sample(colours,4,c(.18,1)))+
     labs(fill="Dose")+theme(legend.position="bottom")
-  reg <- pbase(regional_data(),aes(x,y,fill=ld),"Regional GWAS","Position (Mb)","-log10(P)")+
-    geom_point(shape=21,size=.85,colour="#555555",stroke=.08)+gradient(colours)+
+  regional <- regional_data()
+  genes <- data.frame(start=c(24.06,24.32,24.62,24.85),end=c(24.23,24.45,24.76,24.97),
+    name=paste0("Gene ",LETTERS[1:4]))
+  exons <- do.call(rbind,lapply(seq_len(nrow(genes)),function(i) {
+    pos <- seq(genes$start[i],genes$end[i]-.015,length.out=3)
+    data.frame(xmin=pos,xmax=pos+.015,ymin=-.8,ymax=-.48)
+  }))
+  reg <- pbase(regional,aes(x,y,fill=ld),"Regional GWAS","Position (Mb)","-log10(P)")+
+    geom_point(shape=21,size=.85,colour="#555555",stroke=.08)+gradient(colours,limits=c(0,1))+
     geom_hline(yintercept=5,linetype=2,linewidth=lw(.4),colour="#777777")+
-    geom_point(data=data.frame(x=24.5,y=9.5),aes(x,y),inherit.aes=FALSE,shape=18,size=1.8)+
-    annotate("segment",x=c(24.06,24.32,24.62,24.85),xend=c(24.23,24.45,24.76,24.97),
-      y=-.5,yend=-.5,colour="#333333",linewidth=lw(.8))+
-    scale_y_continuous(breaks=seq(0,10,2))+
+    geom_point(data=regional[regional$lead,],shape=23,size=1.9,colour="black",stroke=.35)+
+    geom_segment(data=genes,aes(x=start,xend=end,y=-.64,yend=-.64),inherit.aes=FALSE,
+      colour="#333333",linewidth=lw(.65))+
+    geom_rect(data=exons,aes(xmin=xmin,xmax=xmax,ymin=ymin,ymax=ymax),
+      inherit.aes=FALSE,fill="#333333")+
+    geom_text(data=genes,aes(x=(start+end)/2,y=-1.15,label=name),
+      inherit.aes=FALSE,colour="black",size=5/ggplot2::.pt)+
+    scale_y_continuous(breaks=function(z) pretty(c(0,max(z)),n=4)[pretty(c(0,max(z)),n=4)>=0])+
     labs(fill=expression(LD~(r^2)))+theme(legend.position="right")
   go <- pbase(enrichment_data(),aes(ratio,term,fill=score,size=count),"GO enrichment","Gene ratio",NULL)+
     geom_point(shape=21,colour="#333333",stroke=.15)+gradient(colours)+
@@ -107,7 +119,7 @@ diverging_plots <- function(colours,n_coverage=25000L,rasterize=identity) {
     geom_point(size=.38)+scale_x_log10()+gradient(colours,TRUE)+
     geom_hline(yintercept=0,linewidth=lw(.4),linetype=2)
   corr <- pbase(cor_data(),aes(x,y,fill=r),"Trait correlation",NULL,NULL)+
-    geom_tile()+gradient(colours,TRUE)+coord_equal()+labs(fill="r")+
+    geom_tile()+gradient(colours,TRUE,limits=c(-1,1))+coord_equal()+labs(fill="r")+
     theme(legend.position="right",axis.ticks=element_blank())
   cv <- coverage_data(n_coverage)
   # Entire black point layer, then smaller gradient-colored points. No envelope.

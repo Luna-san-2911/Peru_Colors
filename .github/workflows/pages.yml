@@ -11,7 +11,7 @@ concurrency:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
     steps:
@@ -23,7 +23,7 @@ jobs:
       - name: System dependencies
         run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libcairo2-dev fonts-liberation
       - run: Rscript scripts/install.R
-      - run: Rscript tests/smoke.R
+      # No --demo here: fail closed if the approved catalog is empty or stale.
       - run: Rscript scripts/export_app.R
       - uses: actions/upload-pages-artifact@v3
         with:

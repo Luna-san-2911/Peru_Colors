@@ -1,7 +1,7 @@
 gradient_sample <- function(colours,n=101L,interval=c(0,1)) {
-  x <- grDevices::colorRamp(colours,space="Lab")(seq(interval[1],interval[2],length.out=n))
-  x <- pmin(pmax(x,0),255)
-  grDevices::rgb(x[,1],x[,2],x[,3],maxColorValue=255)
+  # Exactly the same CIELAB interpolation as the ggplot2 scale.
+  toupper(scales::pal_gradient_n(colours,space="Lab")(
+    seq(interval[1],interval[2],length.out=n)))
 }
 simulate_vision <- function(colours,mode="normal",severity=1) {
   switch(mode,normal=colours,
@@ -77,8 +77,20 @@ validate_catalog <- function(palettes) {
   if(!length(palettes)) return(invisible(TRUE))
   ids <- vapply(palettes,function(p)p$id,character(1))
   stopifnot(!anyDuplicated(ids))
-  for(p in palettes) if(!isTRUE(p$approved)||!assess_palette(p)$pass)
-    stop("Palette not approved or did not pass screening: ",p$id)
+  for(p in palettes) {
+    check_structure(p)
+    for(field in c("origin","source","source_url","attribution")) {
+      value <- p[[field]]
+      if(!is.character(value)||length(value)!=1L||is.na(value))
+        stop("Missing palette provenance field ",field,": ",p$id)
+    }
+    if(!nzchar(p$origin)||!nzchar(p$source))
+      stop("Palette origin and source description are required: ",p$id)
+    if(nzchar(p$source_url)&&!grepl("^https?://",p$source_url))
+      stop("Source URL must be HTTP(S): ",p$id)
+    if(!isTRUE(p$approved)||!assess_palette(p)$pass)
+      stop("Palette not approved or did not pass screening: ",p$id)
+  }
   invisible(TRUE)
 }
 scale_code <- function(p) {

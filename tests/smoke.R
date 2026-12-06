@@ -1,49 +1,54 @@
 source("scripts/load.R")
+source("scripts/build.R")
 validate_catalog(curated_palettes)
 counts <- c(categorical=11L,sequential=5L,diverging=5L,binary=5L)
-bad <- list(id="duplicate",name="Duplicate",type="binary",
-  colours=c("#FFFFFF","#FFFFFF"),approved=TRUE)
+bad <- fixture("duplicate","binary",c("#FFFFFF","#FFFFFF"))
+bad$approved <- TRUE
 stopifnot(inherits(try(validate_catalog(list(bad)),silent=TRUE),"try-error"))
-bad <- list(id="inaccessible",name="Inaccessible",type="binary",
-  colours=c("#FFFFFF","#EEEEEE"),approved=TRUE)
-stopifnot(!assess_palette(bad)$pass)
-stopifnot(inherits(try(validate_catalog(list(bad)),silent=TRUE),"try-error"))
+bad <- fixture("inaccessible","binary",c("#FFFFFF","#EEEEEE"))
+bad$approved <- TRUE
+stopifnot(!assess_palette(bad)$pass,
+  inherits(try(validate_catalog(list(bad)),silent=TRUE),"try-error"))
+positive <- fixture("positive","binary",c("#AD4338","#28637D"))
+stopifnot(assess_palette(positive)$pass)
+stopifnot(identical(format_colours("#FF0000")$RGB,"rgb(255, 0, 0)"))
 for(p in c(demo_palettes,curated_palettes)) {
   check_structure(p)
   a <- assess_palette(p)
   stopifnot(nrow(a$details)==13L,all(is.finite(a$details$score)))
   f <- format_colours(p$colours); stopifnot(nrow(f)==length(p$colours))
-  eval(parse(text=scale_code(p)))
+  sc <- eval(parse(text=scale_code(p)))
+  if(p$type %in% c("sequential","diverging"))
+    stopifnot(identical(toupper(sc$palette(seq(0,1,length.out=101))),
+      gradient_sample(p$colours,101)))
   if(p$type=="sequential") eval(parse(text=ordered_code(p)))
-  # Accessibility is tested above; public galleries always show the original colors.
   plots <- make_plots(p$type,p$colours,n_coverage=2500L)
   stopifnot(length(plots)==counts[p$type])
   lapply(plots,ggplot_build)
-  output <- tempfile(fileext=".svg")
-  dims <- gallery_dimensions(p$type)
-  ggsave(output,make_gallery(p$type,p$colours,n_coverage=2500L),
-    device=svglite::svglite,width=dims["width"],height=dims["height"],units="mm")
-  stopifnot(file.info(output)$size>1000)
-  unlink(output)
 }
 d <- group_data(4)
-stopifnot(identical(d,group_data(4)))
-stopifnot(length(unique(d$lines$value[d$lines$time==5]))==1)
-# Exercise selection and verify the public UI has no vision toggle.
-old <- setwd("app")
+stopifnot(identical(d,group_data(4)),
+  length(unique(d$lines$value[d$lines$time==5]))==1)
+m <- read_manifest(TRUE); stopifnot(length(m$palettes)==length(demo_palettes))
+prepare_explorer(TRUE)
+if(length(curated_palettes)) {
+  release <- read_manifest(FALSE)
+  stopifnot(identical(readLines("README.md",warn=FALSE),readme_content(release$palettes)))
+} else stopifnot(inherits(try(prepare_explorer(FALSE),silent=TRUE),"try-error"))
+# Exercise the staged, lightweight application.
+old <- setwd("build/explorer")
 source("app.R",local=TRUE)
 html <- as.character(ui)
 stopifnot(!grepl('id="vision"',html,fixed=TRUE),
-          !grepl('id="vision_note"',html,fixed=TRUE),
-          !grepl("Colorblind preview",html,fixed=TRUE))
+  !grepl("Colorblind preview",html,fixed=TRUE),grepl("demo_notice",html,fixed=TRUE))
+stopifnot(!file.exists("lib/plots.R"))
 shiny::testServer(server,{
   for(p in catalog) {
-    session$setInputs(type=p$type,count=as.character(length(p$colours)),
-      palette=p$id)
-    stopifnot(identical(selected()$id,p$id),
-              identical(selected()$colours,p$colours),
-              identical(output$r_code,scale_code(p)))
+    session$setInputs(type=p$type,count=as.character(length(p$colours)),palette=p$id)
+    stopifnot(identical(selected()$id,p$id),identical(output$r_code,p$r_code),
+      file.exists(file.path("www",p$figure_path)),
+      grepl(p$figure_path,output$gallery$html,fixed=TRUE))
   }
 })
 setwd(old)
-cat("All plot, catalog, scale and server smoke checks passed.\n")
+cat("All accessibility, plot, asset integrity and server checks passed.\n")

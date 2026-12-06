@@ -33,3 +33,9 @@ pre,pre.shiny-text-output {background:var(--void);color:var(--text);border:1px s
 footer {color:var(--fog);font-size:12px;text-align:center;margin-top:28px;}
 .shiny-output-error {color:#f4f0ff;}
 @media(max-width:720px){.shell{padding:36px 12px}.panel{padding:16px}.control-grid{grid-template-columns:1fr}.intro{margin-bottom:24px}}
+
+.palette-strip {display:block;width:100%;height:auto;min-height:28px;border-radius:5px;}
+.code-table {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.code-column {min-width:0;}
+.download-link {display:inline-block;margin-top:10px;font-size:13px;}
+@media(max-width:720px){.code-table{grid-template-columns:1fr}}
