@@ -1,0 +1,59 @@
+name: Check gallery and browser export
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: System dependencies
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libcairo2-dev fonts-liberation
+      - run: Rscript scripts/install.R
+      - run: Rscript scripts/accessibility_report.R
+      - run: Rscript scripts/generate_gallery.R --demo
+      - run: Rscript tests/smoke.R
+      - run: Rscript scripts/export_app.R --demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser verification
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          # Match the GitHub Pages project subpath, not just a root-mounted site.
+          mkdir -p build/preview-host
+          ln -s "$(realpath build/site)" build/preview-host/Peru_Colors
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/preview-host > build/http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null
+          PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-figures-and-validation
+          path: |
+            build/demo
+            build/accessibility-*.csv
+            build/session-info.txt
+            build/installed-versions.csv
+            build/browser-*.png
+            build/http.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shinylive-site
+          path: build/site

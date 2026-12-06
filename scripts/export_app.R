@@ -1,0 +1,7 @@
+source("scripts/load.R")
+source("scripts/build.R")
+demo <- "--demo" %in% commandArgs(trailingOnly=TRUE)
+prepare_explorer(demo)
+unlink("build/site",recursive=TRUE)
+shinylive::export("build/explorer","build/site",template_params=list(title="Peru Colors"))
+stopifnot(file.exists("build/site/index.html"))
