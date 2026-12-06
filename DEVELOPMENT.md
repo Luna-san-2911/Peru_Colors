@@ -26,7 +26,7 @@ Add records to app/lib/palettes.R with provenance and human approval, then run:
 
 Commit the generated figures/catalog.R, SVGs and README. The build manifest records source fingerprints, asset checksums and package versions. Regenerate after changing a palette or plotting code. The public export rejects an empty, unapproved or stale catalog and never includes demo fixtures.
 
-After enabling GitHub Pages (Settings > Pages > GitHub Actions), run Publish explorer from main. PR checks render the demo galleries, report accessibility metrics, test the native Shiny server, and verify palette switching in Chromium.
+To publish the labeled review preview, enable GitHub Pages under **Settings > Pages > Build and deployment > Source: GitHub Actions**. Pushes to main then build and deploy the preview automatically. The workflow also supports manual dispatch. No unapproved palette is published as a validated or approved collection. PR checks render the demo galleries, report accessibility metrics, test the native Shiny server, and verify palette switching in Chromium.
 
 See [Design and curation guidelines](DESIGN.md) for figure standards and curation.
 
@@ -58,4 +58,8 @@ See [CURATION.md](CURATION.md) for all 17 named candidate swatches, source URLs 
     Rscript tests/curation.R
     Rscript scripts/export_app.R --preview
 
-The full 17-palette review gallery is in `build/preview` and the Shinylive preview in `build/site`. CI uploads both as artifacts. README and public Pages must not show unapproved palettes. When approved, move the selected records to `curated_palettes` and regenerate the public gallery and README. The production build will continue to fail closed until then.
+The full 17-palette review gallery is in `build/preview` and the Shinylive preview in `build/site`. CI uploads both as artifacts. The README and Pages display these **explicitly labeled review candidates**, never as validated or approved palettes. Verify or regenerate the review README with `Rscript scripts/readme_preview.R --check` or `Rscript scripts/readme_preview.R`. When approved, move the selected records to `curated_palettes` and regenerate the production gallery and README. The production build continues to fail closed until then.
+
+## Publishing the Shiny review website
+
+The live review gallery is built via `.github/workflows/pages.yml` on each push to `main` and can be opened at https://luna-san-2911.github.io/Peru_Colors/ after deployment. GitHub Pages requires repository-owner setup once: **Settings > Pages > Build and deployment > Source: GitHub Actions**. The connected GitHub App cannot change that setting. Confirm success in the [Publish Shiny palette review](https://github.com/Luna-san-2911/Peru_Colors/actions/workflows/pages.yml) workflow. The release-only builder (`Rscript scripts/export_app.R` with neither flag) is still gated by accessibility results and explicit human approval.

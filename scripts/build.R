@@ -66,11 +66,14 @@ read_manifest <- function(demo,preview=FALSE) {
   }
   m
 }
-readme_content <- function(palettes) {
+readme_content <- function(palettes,preview=FALSE) {
   start <- "<!-- BEGIN GENERATED PALETTES -->"; end <- "<!-- END GENERATED PALETTES -->"
   old <- readLines("README.md",warn=FALSE)
   a <- match(start,old); b <- match(end,old); stopifnot(!is.na(a),!is.na(b),a<b)
-  fence <- strrep(intToUtf8(96),3); body <- character()
+  fence <- strrep(intToUtf8(96),3)
+  body <- if(preview) c(
+    "> **Review preview:** These 17 color concepts are not yet fully accessibility-validated or approved for publication. Three palettes (Maíz Morado, Amazonía, Helena) still need refinement.",
+    "") else character()
   code_lines <- function(x) strsplit(x,"\n",fixed=TRUE)[[1]]
   headings <- c(categorical="Categorical",sequential="Sequential gradients",
     diverging="Diverging gradients",binary="Binary")
@@ -82,7 +85,7 @@ readme_content <- function(palettes) {
       body <- c(body,paste0("### ",p$name),"",
         paste0("![",p$name," color swatches](",p$swatch_path,")"),"",
         paste0(fence,"r"),code_lines(p$r_code),fence,"")
-      if(type=="sequential") body <- c(body,"**ggplot2 (four ordered factor levels)**","",
+      if(type=="sequential" && !preview) body <- c(body,"**ggplot2 (four ordered factor levels)**","",
         paste0(fence,"r"),code_lines(p$ordered_code),fence,"")
       # Keep the swatch and primary scale visible, with copy-ready color
       # formats grouped in one native GitHub disclosure below each palette.

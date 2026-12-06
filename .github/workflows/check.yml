@@ -22,6 +22,7 @@ jobs:
       - run: Rscript scripts/generate_gallery.R --demo
       - run: Rscript tests/smoke.R
       - run: Rscript scripts/candidate_swatches.R --check
+      - run: Rscript scripts/readme_preview.R --check
       - run: Rscript scripts/generate_gallery.R --preview
       - run: Rscript tests/curation.R
       - run: Rscript scripts/export_app.R --preview

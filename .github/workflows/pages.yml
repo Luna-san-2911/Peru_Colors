@@ -1,33 +1,52 @@
-name: Publish explorer
+name: Publish Shiny palette review
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
-  publish:
-    if: github.ref == 'refs/heads/main'
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      # First enable Settings > Pages > Build and deployment > GitHub Actions.
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
       - name: System dependencies
         run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libcairo2-dev fonts-liberation
       - run: Rscript scripts/install.R
-      # No --demo or --preview: release only after approval and screening.
-      - run: Rscript scripts/generate_gallery.R
-      - run: Rscript scripts/export_app.R
-      - uses: actions/upload-pages-artifact@v3
+      - run: Rscript scripts/candidate_swatches.R --check
+      - run: Rscript scripts/readme_preview.R --check
+      # Explicit curation preview, NOT the approved production catalog.
+      - run: Rscript scripts/generate_gallery.R --preview
+      - run: Rscript tests/curation.R
+      - run: Rscript scripts/export_app.R --preview
+      - name: Verify exported site entry point
+        run: test -s build/site/index.html
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: build/site
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish labeled review preview
         id: deployment
+        uses: actions/deploy-pages@v4

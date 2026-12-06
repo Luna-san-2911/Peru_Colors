@@ -1,6 +1,6 @@
 # Proposed artistic collection. Color sketches were selected by the project owner.
 # Publication approval follows R CVD screening AND visual review of 26 plot
-# templates. Proposals are NEVER silently served in the public site.
+# templates. Proposals may only be served in explicitly labeled review mode, never as approved production palettes.
 palette_candidate <- function(id,name,type,colours,inspiration,origin,source,source_url) {
   list(id=id,name=name,type=type,colours=colours,inspiration=inspiration,
        origin=origin,source=source,source_url=source_url,
