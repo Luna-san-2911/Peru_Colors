@@ -4,9 +4,19 @@ source_fingerprint <- function() {
     "scripts/build.R","scripts/generate_gallery.R"))
   as.list(tools::md5sum(paths))
 }
-catalog_root <- function(demo) if(demo) "build/demo" else "figures"
-selected_catalog <- function(demo) {
+catalog_root <- function(demo,preview=FALSE) {
+  stopifnot(!(demo && preview))
+  if(preview) "build/preview" else if(demo) "build/demo" else "figures"
+}
+selected_catalog <- function(demo,preview=FALSE) {
+  stopifnot(!(demo && preview))
   if(demo) return(demo_palettes)
+  if(preview) {
+    if(!length(proposed_palettes)) stop("No proposed palettes to preview.")
+    validate_catalog(proposed_palettes,require_approval=FALSE)
+    stopifnot(all(!vapply(proposed_palettes,function(p)isTRUE(p$approved),logical(1))))
+    return(proposed_palettes)
+  }
   if(!length(curated_palettes)) stop("No approved palettes; public build is disabled.")
   validate_catalog(curated_palettes); curated_palettes
 }
@@ -26,9 +36,9 @@ metadata <- function(p,root) {
   p$checksums <- as.list(setNames(unname(tools::md5sum(file.path(root,paths))),names(paths)))
   p
 }
-build_manifest <- function(demo) {
-  root <- catalog_root(demo); p <- selected_catalog(demo)
-  manifest <- list(demo=demo,fingerprint=source_fingerprint(),
+build_manifest <- function(demo,preview=FALSE) {
+  root <- catalog_root(demo,preview); p <- selected_catalog(demo,preview)
+  manifest <- list(demo=demo,preview=preview,fingerprint=source_fingerprint(),
     r_version=R.version.string,packages=vapply(
       c("ggplot2","patchwork","scales","farver","colorspace","svglite","ggrastr","ragg"),
       function(pkg)as.character(utils::packageVersion(pkg)),character(1)),
@@ -36,14 +46,15 @@ build_manifest <- function(demo) {
   write_assignment(file.path(root,"catalog.R"),"manifest",manifest)
   manifest
 }
-read_manifest <- function(demo) {
-  root <- catalog_root(demo); p <- selected_catalog(demo)
+read_manifest <- function(demo,preview=FALSE) {
+  root <- catalog_root(demo,preview); p <- selected_catalog(demo,preview)
   path <- file.path(root,"catalog.R")
   if(!file.exists(path)) stop("Missing pre-rendered catalog. Run scripts/generate_gallery.R",
     if(demo) " --demo" else "",".")
   env <- new.env(parent=baseenv()); sys.source(path,envir=env)
   m <- env$manifest
-  if(!identical(m$demo,demo)||!identical(m$fingerprint,source_fingerprint()))
+  if(!identical(m$demo,demo)||!identical(m$preview,preview)||
+     !identical(m$fingerprint,source_fingerprint()))
     stop("Stale gallery source fingerprint. Regenerate the gallery.")
   expected <- lapply(p,metadata,root=root)
   if(!identical(m$palettes,expected))
@@ -60,6 +71,7 @@ readme_content <- function(palettes) {
   old <- readLines("README.md",warn=FALSE)
   a <- match(start,old); b <- match(end,old); stopifnot(!is.na(a),!is.na(b),a<b)
   fence <- strrep(intToUtf8(96),3); body <- character()
+  code_lines <- function(x) strsplit(x,"\n",fixed=TRUE)[[1]]
   headings <- c(categorical="Categorical",sequential="Sequential gradients",
     diverging="Diverging gradients",binary="Binary")
   for(type in names(headings)) {
@@ -69,9 +81,9 @@ readme_content <- function(palettes) {
     for(p in entries) {
       body <- c(body,paste0("### ",p$name),"",
         paste0("![",p$name," color swatches](",p$swatch_path,")"),"",
-        paste0(fence,"r"),p$r_code,fence,"")
+        paste0(fence,"r"),code_lines(p$r_code),fence,"")
       if(type=="sequential") body <- c(body,"**ggplot2 (four ordered factor levels)**","",
-        paste0(fence,"r"),p$ordered_code,fence,"")
+        paste0(fence,"r"),code_lines(p$ordered_code),fence,"")
       # Keep the swatch and primary scale visible, with copy-ready color
       # formats grouped in one native GitHub disclosure below each palette.
       body <- c(body,"<details>","<summary>Color codes (HEX, RGB, HSL)</summary>","")
@@ -86,9 +98,9 @@ readme_content <- function(palettes) {
   }
   c(old[seq_len(a)],body,old[seq.int(b,length(old))])
 }
-prepare_explorer <- function(demo) {
-  m <- read_manifest(demo)
-  if(!demo && !identical(readLines("README.md",warn=FALSE),readme_content(m$palettes)))
+prepare_explorer <- function(demo,preview=FALSE) {
+  m <- read_manifest(demo,preview)
+  if(!demo && !preview && !identical(readLines("README.md",warn=FALSE),readme_content(m$palettes)))
     stop("README is out of date. Regenerate and commit the gallery.")
   stage <- "build/explorer"; unlink(stage,recursive=TRUE)
   dir.create(file.path(stage,"www","figures"),recursive=TRUE,showWarnings=FALSE)
@@ -99,12 +111,13 @@ prepare_explorer <- function(demo) {
     for(path in figure_paths(p)) {
       target <- file.path(stage,"www","figures",path)
       dir.create(dirname(target),recursive=TRUE,showWarnings=FALSE)
-      source <- file.path(catalog_root(demo),path)
+      source <- file.path(catalog_root(demo,preview),path)
       stopifnot(file.copy(source,target),identical(unname(tools::md5sum(source)),
         unname(tools::md5sum(target))))
     }
   }
   writeLines(c(paste0("demo <- ",if(demo)"TRUE" else "FALSE"),
+    paste0("review_mode <- ",if(preview)"TRUE" else "FALSE"),
     "type_names <-",capture.output(dput(type_names)),
     "catalog <-",capture.output(dput(m$palettes))),file.path(stage,"catalog.R"),useBytes=TRUE)
   invisible(stage)

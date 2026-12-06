@@ -65,18 +65,50 @@ try {
     console.log("Verified",type,id);
   }
 
-  await verify("categorical","3",3);
-  await verify("categorical","4",4);
-  await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
-  await verify("categorical","5",5);
-  await verify("sequential","sequential");
-  await verify("diverging","diverging");
-  await verify("binary","binary");
-  // Verify that the categorical count reappears after switching categories.
-  await verify("categorical","3",3);
+  if(process.env.PERU_CATALOG==="preview") {
+    const draft = [
+      ["categorical","mantos-paracas",3],
+      ["categorical","textil-de-chinchero",4],
+      ["categorical","vinicunca-estratos",4],
+      ["categorical","retablo-ayacuchano",4],
+      ["categorical","arte-chicha",5],
+      ["categorical","polleras",5],
+      ["categorical","shipibo-konibo",5],
+      ["sequential","chinancocha",null],
+      ["sequential","orconcocha",null],
+      ["sequential","maiz-morado",null],
+      ["sequential","papa-morada",null],
+      ["diverging","vinicunca-divergente",null],
+      ["diverging","amazonia",null],
+      ["binary","gallito-de-las-rocas",null],
+      ["binary","helena",null],
+      ["binary","cantuta",null],
+      ["binary","playa-roja",null]
+    ];
+    assert.equal(draft.length,17);
+    assert.equal(await app.locator("#curation_notice").count(),1);
+    assert.equal(await app.locator(".status").count(),0);
+    for(const [type,id,count] of draft) {
+      await verify(type,id,count);
+      if(id==="polleras")
+        await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
+    }
+    // Switching back to categorical must reconstruct the count selector.
+    await verify("categorical","mantos-paracas",3);
+    console.log("All 17 unapproved curation palettes verified in Chromium.");
+  } else {
+    await verify("categorical","3",3);
+    await verify("categorical","4",4);
+    await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
+    await verify("categorical","5",5);
+    await verify("sequential","sequential");
+    await verify("diverging","diverging");
+    await verify("binary","binary");
+    await verify("categorical","3",3);
+    console.log("All six development fixtures verified in Chromium.");
+  }
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"build/browser-mobile.png",fullPage:true});
-  console.log("All six demo selections and pre-rendered assets verified in Chromium.");
 } catch(error) {
   // Preserve startup errors and the actual iframe contents for diagnosis.
   if(page) {

@@ -73,7 +73,7 @@ assess_palette <- function(p,severities=c(.25,.5,.75,1)) {
   result <- do.call(rbind,rows)
   list(pass=all(result$pass),details=result)
 }
-validate_catalog <- function(palettes) {
+validate_catalog <- function(palettes,require_approval=TRUE) {
   if(!length(palettes)) return(invisible(TRUE))
   ids <- vapply(palettes,function(p)p$id,character(1))
   stopifnot(!anyDuplicated(ids))
@@ -88,7 +88,7 @@ validate_catalog <- function(palettes) {
       stop("Palette origin and source description are required: ",p$id)
     if(nzchar(p$source_url)&&!grepl("^https?://",p$source_url))
       stop("Source URL must be HTTP(S): ",p$id)
-    if(!isTRUE(p$approved)||!assess_palette(p)$pass)
+    if(require_approval && (!isTRUE(p$approved)||!assess_palette(p)$pass))
       stop("Palette not approved or did not pass screening: ",p$id)
   }
   invisible(TRUE)

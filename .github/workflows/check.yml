@@ -21,7 +21,10 @@ jobs:
       - run: Rscript scripts/accessibility_report.R
       - run: Rscript scripts/generate_gallery.R --demo
       - run: Rscript tests/smoke.R
-      - run: Rscript scripts/export_app.R --demo
+      - run: Rscript scripts/candidate_swatches.R --check
+      - run: Rscript scripts/generate_gallery.R --preview
+      - run: Rscript tests/curation.R
+      - run: Rscript scripts/export_app.R --preview
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -40,13 +43,14 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null
-          PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/browser.mjs
+          PERU_CATALOG=preview PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: demo-figures-and-validation
           path: |
             build/demo
+            build/preview
             build/accessibility-*.csv
             build/session-info.txt
             build/installed-versions.csv

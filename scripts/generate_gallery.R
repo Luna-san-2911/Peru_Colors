@@ -1,8 +1,10 @@
 source("scripts/load.R")
 source("scripts/build.R")
 demo <- "--demo" %in% commandArgs(trailingOnly=TRUE)
-catalog <- selected_catalog(demo)
-root <- catalog_root(demo)
+preview <- "--preview" %in% commandArgs(trailingOnly=TRUE)
+stopifnot(!(demo && preview))
+catalog <- selected_catalog(demo,preview)
+root <- catalog_root(demo,preview)
 dir.create(root,recursive=TRUE,showWarnings=FALSE)
 rasterize <- function(layer) ggrastr::rasterise(layer,dpi=450,dev="ragg")
 for(p in catalog) {
@@ -18,6 +20,6 @@ for(p in catalog) {
     theme(plot.margin=margin(0,0,0,0),plot.background=element_rect(fill="white",colour=NA))
   ggsave(paths[2],strip,device=svglite::svglite,width=183,height=8,units="mm",bg="white")
 }
-manifest <- build_manifest(demo)
-if(!demo) writeLines(readme_content(manifest$palettes),"README.md")
+manifest <- build_manifest(demo,preview)
+if(!demo && !preview) writeLines(readme_content(manifest$palettes),"README.md")
 cat("Pre-rendered",length(catalog),"palettes in",root,"\n")
