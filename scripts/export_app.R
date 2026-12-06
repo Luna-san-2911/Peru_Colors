@@ -1,0 +1,5 @@
+source("scripts/load.R")
+validate_catalog(curated_palettes)
+unlink("build/site",recursive=TRUE)
+shinylive::export("app","build/site",template_params=list(title="Peru Colors"))
+stopifnot(file.exists("build/site/index.html"))
