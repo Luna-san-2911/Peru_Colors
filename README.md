@@ -1,27 +1,29 @@
 # Peru Colors
 
-*Colorblind-friendly scientific palettes inspired by the natural and cultural diversity of Peru.*
+*Colorblind-friendly scientific palettes inspired by Peru's landscapes, biodiversity and culture.*
 
-[Explore all scientific plot examples in the Peru Colors Explorer](https://luna-san-2911.github.io/Peru_Colors/) (available after the first approved collection is published).
-
-The scales below work directly with ggplot2. No additional R package is required.
+Copy any scale directly into ggplot2.
 
 <!-- BEGIN GENERATED PALETTES -->
 ## Categorical
 
-*Curated palettes coming soon.*
+*Coming soon.*
 
-## Gradient - sequential
+## Sequential gradients
 
-*Curated palettes coming soon.*
+*Coming soon.*
 
-## Gradient - diverging
+## Diverging gradients
 
-*Curated palettes coming soon.*
+*Coming soon.*
 
 ## Binary
 
-*Curated palettes coming soon.*
+*Coming soon.*
 <!-- END GENERATED PALETTES -->
 
-[Development and reproducibility](DEVELOPMENT.md) | [Design and curation guidelines](DESIGN.md)
+[Development](DEVELOPMENT.md) · [Design guidelines](DESIGN.md)
+
+## See the colors in action
+
+[Open the Shiny explorer](https://luna-san-2911.github.io/Peru_Colors/) to see how the palettes look across scientific plots. Available after the first curated collection is published.

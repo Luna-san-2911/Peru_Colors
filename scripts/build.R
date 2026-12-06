@@ -60,22 +60,26 @@ readme_content <- function(palettes) {
   old <- readLines("README.md",warn=FALSE)
   a <- match(start,old); b <- match(end,old); stopifnot(!is.na(a),!is.na(b),a<b)
   fence <- strrep(intToUtf8(96),3); body <- character()
-  for(type in names(type_names)) {
-    body <- c(body,paste0("## ",type_names[type]),"")
+  headings <- c(categorical="Categorical",sequential="Sequential gradients",
+    diverging="Diverging gradients",binary="Binary")
+  for(type in names(headings)) {
+    body <- c(body,paste0("## ",headings[[type]]),"")
     entries <- Filter(function(p)p$type==type,palettes)
-    if(!length(entries)) body <- c(body,"*Curated palettes coming soon.*","")
+    if(!length(entries)) body <- c(body,"*Coming soon.*","")
     for(p in entries) {
       body <- c(body,paste0("### ",p$name),"",
         paste0("![",p$name," color swatches](",p$swatch_path,")"),"",
-        "**ggplot2**","",paste0(fence,"r"),p$r_code,fence,"")
+        paste0(fence,"r"),p$r_code,fence,"")
       if(type=="sequential") body <- c(body,"**ggplot2 (four ordered factor levels)**","",
         paste0(fence,"r"),p$ordered_code,fence,"")
-      # Separate plain-text code blocks give each format its own native GitHub
-      # copy control. Values follow exactly the displayed palette order.
+      # Keep the swatch and primary scale visible, with copy-ready color
+      # formats grouped in one native GitHub disclosure below each palette.
+      body <- c(body,"<details>","<summary>Color codes (HEX, RGB, HSL)</summary>","")
       for(fmt in c("HEX","RGB","HSL")) {
         body <- c(body,paste0("**",fmt,"**"),"",paste0(fence,"text"),
           p$codes[[fmt]],fence,"")
       }
+      body <- c(body,"</details>","")
       # Required credits remain visible when the source license requires them.
       if(nzchar(p$attribution)) body <- c(body,p$attribution,"")
     }

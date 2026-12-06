@@ -30,4 +30,12 @@ After enabling GitHub Pages (Settings > Pages > GitHub Actions), run Publish exp
 
 See [Design and curation guidelines](DESIGN.md) for figure standards and curation.
 
-The README is a compact catalog: name, swatch, ggplot2 scale and individually copyable HEX/RGB/HSL blocks. Required source credits are retained where applicable. Composite scientific figures are rendered offline and displayed only in the Shiny explorer, not embedded in the README. Source and inspiration metadata remain in the catalog and explorer.
+The README is a compact catalog: name, swatch and ggplot2 scale are immediately visible, with individually copyable HEX/RGB/HSL blocks in a native collapsible Color codes section. Its final section links to the Shiny explorer for all scientific plot examples. Required source credits are retained where applicable. Composite scientific figures are rendered offline and displayed only in the Shiny explorer, not embedded in the README. Source and inspiration metadata remain in the catalog and explorer.
+
+## Roadmap
+
+- **PR #1 — Software foundation:** complete and verify the shared palette catalog, accessibility screening, publication-style ggplot2 templates, pre-rendered assets, concise README and lightweight Shinylive explorer.
+- **PR #2 — Artistic curation:** curate and validate original Peruvian-inspired palettes, record provenance, review their composite figures, and publish the first approved collection.
+- **PR #3 — R package:** add a lightweight installable package (working name `perucolors`, subject to availability) with palette retrieval and ggplot2 discrete and continuous scale helpers. Use the same canonical approved catalog; keep Shiny, simulations and figure-generation dependencies outside the package runtime. Do not interpolate or recycle categorical colors. CRAN publication can follow after package checks and licensing review.
+
+Keep these stages separate; PR #1 does not publish unapproved fixtures or introduce package code.

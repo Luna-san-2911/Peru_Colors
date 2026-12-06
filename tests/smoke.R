@@ -40,7 +40,15 @@ for(p in m$palettes) {
 }
 stopifnot(sum(preview=="**HEX**")==length(m$palettes),
   sum(preview=="**RGB**")==length(m$palettes),
-  sum(preview=="**HSL**")==length(m$palettes))
+  sum(preview=="**HSL**")==length(m$palettes),
+  sum(preview=="<details>")==length(m$palettes),
+  sum(preview=="</details>")==length(m$palettes),
+  sum(preview=="<summary>Color codes (HEX, RGB, HSL)</summary>")==length(m$palettes))
+# The explorer invitation is a footer, not an introduction or a palette plot.
+end_marker <- match("<!-- END GENERATED PALETTES -->",preview)
+links <- grep("https://luna-san-2911.github.io/Peru_Colors/",preview,fixed=TRUE)
+stopifnot(length(links)==1L,links>end_marker,links==length(preview),
+  match("## See the colors in action",preview)>end_marker)
 prepare_explorer(TRUE)
 if(length(curated_palettes)) {
   release <- read_manifest(FALSE)
