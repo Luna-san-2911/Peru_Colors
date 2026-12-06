@@ -29,10 +29,18 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/site > build/http.log 2>&1 &
+          # Match the GitHub Pages project subpath, not just a root-mounted site.
+          mkdir -p build/preview-host
+          ln -s "$(realpath build/site)" build/preview-host/Peru_Colors
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/preview-host > build/http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
-          node tests/browser.mjs
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null
+          PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

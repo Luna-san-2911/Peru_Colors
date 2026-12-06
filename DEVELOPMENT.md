@@ -39,3 +39,11 @@ The README is a compact catalog: name, swatch and ggplot2 scale are immediately 
 - **PR #3 — R package:** add a lightweight installable package (working name `perucolors`, subject to availability) with palette retrieval and ggplot2 discrete and continuous scale helpers. Use the same canonical approved catalog; keep Shiny, simulations and figure-generation dependencies outside the package runtime. Do not interpolate or recycle categorical colors. CRAN publication can follow after package checks and licensing review.
 
 Keep these stages separate; PR #1 does not publish unapproved fixtures or introduce package code.
+
+### Browser verification
+
+Shinylive displays its Shiny UI in `iframe.app-frame`; browser assertions must target that frame rather than the outer viewer. CI serves the export at `/Peru_Colors/` to match GitHub Pages and verifies all six demo fixtures, dependent selector changes, loaded SVGs and matching R/color codes. On failure it retains a screenshot, frame text and HTTP logs. Do not disable this check to work around startup errors.
+
+### Future CRAN release
+
+After PR #3, prepare package metadata, license and author/maintainer information, documentation, examples, tests and a changelog; verify name availability and perform `R CMD check --as-cran` on supported platforms. Review the [CRAN repository policies](https://cran.r-project.org/web/packages/policies.html) and [submission instructions](https://cran.r-project.org/submit.html) before a maintainer-approved submission. The CRAN package should exclude the Shinylive site and development-only figure assets and dependencies. CRAN submission and acceptance are separate from PR #3.
