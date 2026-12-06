@@ -13,11 +13,14 @@ benchmarks <- list(
   fixture("brewer-rdbu","diverging",RColorBrewer::brewer.pal(11,"RdBu")))
 # Reference palettes are comparisons, not additions to the collection.
 # Report all failures without silently weakening the project thresholds.
-pals <- c(demo_palettes,benchmarks,curated_palettes)
+validate_catalog(proposed_palettes,require_approval=FALSE)
+pals <- c(demo_palettes,benchmarks,curated_palettes,proposed_palettes)
+proposal_ids <- vapply(proposed_palettes,function(p)p$id,character(1))
 results <- do.call(rbind,lapply(pals,function(p) {
   a <- assess_palette(p); d <- a$details
   d$id <- p$id; d$type <- p$type; d$palette_pass <- a$pass
-  d[,c("id","type","mode","severity","score","white","pass","palette_pass")]
+  d$stage <- if(p$id %in% proposal_ids) "proposed" else "reference_or_published"
+  d[,c("id","type","stage","mode","severity","score","white","pass","palette_pass")]
 }))
 write.csv(results,"build/accessibility-details.csv",row.names=FALSE)
 summary <- do.call(rbind,lapply(pals,function(p) {
@@ -30,7 +33,9 @@ summary <- do.call(rbind,lapply(pals,function(p) {
       min_delta(simulate_vision(mixed,mode))
     },numeric(1)))
   } else NA_real_
-  data.frame(id=p$id,type=p$type,pass=a$pass,
+  data.frame(id=p$id,type=p$type,
+    stage=if(p$id %in% proposal_ids) "proposed" else "reference_or_published",
+    pass=a$pass,
     failed_cases=sum(!d$pass),min_screen_score=min(d$score),
     min_white_contrast=if(all(is.na(d$white))) NA_real_ else min(d$white,na.rm=TRUE),
     alpha28_min_delta=blended)

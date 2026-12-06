@@ -12,7 +12,7 @@ swatch_lines <- function(p) {
   } else {
     n <- length(p$colours)
     x <- c(x,sprintf('  <rect x="%d" y="0" width="%d" height="42" fill="%s"/>',
-      (seq_len(n)-1L)*600L/n,600L/n,p$colours))
+      as.integer((seq_len(n)-1L)*600L/n),as.integer(600L/n),p$colours))
   }
   c(x,"</svg>")
 }

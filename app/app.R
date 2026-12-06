@@ -14,7 +14,9 @@ ui <- fluidPage(
       tags$p("Colorblind-friendly scientific palettes inspired by Peruvian landscapes and culture."),
       tags$a(href="https://github.com/Luna-san-2911/Peru_Colors","GitHub repository"),
       if(demo) tags$p(class="notice",id="demo_notice",
-        "Development preview only. These fixtures are not approved or curated Peruvian palettes.")),
+        "Development preview only. These fixtures are not approved or curated Peruvian palettes."),
+      if(review_mode) tags$p(class="notice",id="curation_notice",
+        "Artistic curation preview: 17 candidate palettes, not yet numerically validated and approved for publication.")),
     tags$section(class="panel controls",
       tags$div(class="control-grid",
         selectInput("type","Palette category",choices=type_choices,selectize=FALSE),
@@ -68,7 +70,7 @@ server <- function(input,output,session) {
   output$palette_header <- renderUI({
     p <- selected()
     tags$div(tags$h2(p$name),tags$p(class="muted",p$inspiration),
-      if(!demo) tags$p(class="status","Passed project accessibility screening and human review."),
+      if(!demo && !review_mode) tags$p(class="status","Passed project accessibility screening and human review."),
       if(!demo && nzchar(p$source)) tags$p(class="muted",p$source,
         if(nzchar(p$source_url)) tags$a(href=p$source_url," Source",target="_blank",rel="noopener noreferrer")),
       if(!demo && nzchar(p$attribution)) tags$p(class="muted",p$attribution))

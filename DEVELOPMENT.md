@@ -47,3 +47,15 @@ Shinylive displays its Shiny UI in `iframe.app-frame`; browser assertions must t
 ### Future CRAN release
 
 After PR #3, prepare package metadata, license and author/maintainer information, documentation, examples, tests and a changelog; verify name availability and perform `R CMD check --as-cran` on supported platforms. Review the [CRAN repository policies](https://cran.r-project.org/web/packages/policies.html) and [submission instructions](https://cran.r-project.org/submit.html) before a maintainer-approved submission. The CRAN package should exclude the Shinylive site and development-only figure assets and dependencies. CRAN submission and acceptance are separate from PR #3.
+
+## PR #2 palette review
+
+See [CURATION.md](CURATION.md) for all 17 named candidate swatches, source URLs and color codes. The approved collection remains deliberately separate until numerical screening and publication-size visual inspection are complete.
+
+    Rscript scripts/accessibility_report.R
+    Rscript scripts/candidate_swatches.R --check
+    Rscript scripts/generate_gallery.R --preview
+    Rscript tests/curation.R
+    Rscript scripts/export_app.R --preview
+
+The full 17-palette review gallery is in `build/preview` and the Shinylive preview in `build/site`. CI uploads both as artifacts. README and public Pages must not show unapproved palettes. When approved, move the selected records to `curated_palettes` and regenerate the public gallery and README. The production build will continue to fail closed until then.

@@ -36,7 +36,8 @@ for(p in m$palettes) {
   stopifnot(any(grepl(p$swatch_path,preview,fixed=TRUE)),
     !any(grepl(p$figure_path,preview,fixed=TRUE)),
     all(p$codes$HEX %in% preview),all(p$codes$RGB %in% preview),
-    all(p$codes$HSL %in% preview),p$r_code %in% preview)
+    all(p$codes$HSL %in% preview),
+    all(strsplit(p$r_code,"\n",fixed=TRUE)[[1]] %in% preview))
 }
 stopifnot(sum(preview=="**HEX**")==length(m$palettes),
   sum(preview=="**RGB**")==length(m$palettes),
