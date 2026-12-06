@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="42" viewBox="0 0 600 42">
+  <title>Polleras</title>
+  <rect x="0" y="0" width="120" height="42" fill="#C32C77"/>
+  <rect x="120" y="0" width="120" height="42" fill="#115EDF"/>
+  <rect x="240" y="0" width="120" height="42" fill="#376C2D"/>
+  <rect x="360" y="0" width="120" height="42" fill="#AC861C"/>
+  <rect x="480" y="0" width="120" height="42" fill="#302238"/>
+</svg>
