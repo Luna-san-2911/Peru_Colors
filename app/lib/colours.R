@@ -81,15 +81,6 @@ validate_catalog <- function(palettes) {
     stop("Palette not approved or did not pass screening: ",p$id)
   invisible(TRUE)
 }
-worst_mode <- function(p) {
-  d <- assess_palette(p,severities=1)$details; d <- d[d$mode!="normal",]
-  as.character(d$mode[which.min(d$score)])
-}
-preview_colours <- function(p,mode) {
-  if(mode=="normal") return(p$colours)
-  x <- if(p$type %in% c("sequential","diverging")) gradient_sample(p$colours) else p$colours
-  simulate_vision(x,mode)
-}
 scale_code <- function(p) {
   check_structure(p)
   x <- paste(sprintf('"%s"',p$colours),collapse=", ")

@@ -32,15 +32,13 @@ ui <- fluidPage(
     tags$section(class="panel controls",
       tags$div(class="control-grid",
         selectInput("type","Palette category",choices=type_choices,selectize=FALSE),
-        uiOutput("count_control"),uiOutput("palette_control")),
-      radioButtons("vision","View",choices=c("Normal"="normal","Colorblind preview"="cvd"),
-        selected="normal",inline=TRUE)),
+        uiOutput("count_control"),uiOutput("palette_control"))),
     tags$section(class="panel gallery-panel",uiOutput("palette_header"),
-      uiOutput("swatches"),textOutput("vision_note"),
+      uiOutput("swatches"),
       tags$div(class="figure",plotOutput("gallery",height="auto",width="100%")),
       tags$p(class="muted","Simulated data. All panels are generated in ggplot2.")),
     tags$section(class="panel",tags$h2("Use in ggplot2"),
-      tags$p(class="muted","Add this scale to your plot with +. The code always uses the original colors."),
+      tags$p(class="muted","Add this scale to your plot with +. The code uses the same curated colors displayed above."),
       tags$div(class="code-header",tags$span("R"),copy_button("r_code","Copy R code")),
       verbatimTextOutput("r_code"),uiOutput("ordered_ui")),
     tags$section(class="panel",tags$h2("Color codes"),
@@ -82,28 +80,17 @@ server <- function(input,output,session) {
     if(!length(idx)||is.na(idx)) idx <- 1L
     p[[idx]]
   })
-  vision_mode <- reactive({
-    if(is.null(input$vision)||input$vision=="normal") "normal" else worst_mode(selected())
-  })
   output$palette_header <- renderUI({
     p <- selected()
     tags$div(tags$h2(p$name),tags$p(class="muted",p$inspiration),
-      if(!demo) tags$p(class="status","Reviewed palette; passed project accessibility screening."))
+      if(!demo) tags$p(class="status","Colorblind-friendly | Passed project accessibility screening and human review."))
   })
   output$swatches <- renderUI({
     p <- selected(); is_grad <- p$type %in% c("sequential","diverging")
-    if(vision_mode()=="normal") return(swatch(p$colours,is_grad))
-    tags$div(class="cvd-swatches",lapply(c("protan","deutan","tritan"),function(m)
-      tags$div(class="cvd-row",tags$span(switch(m,protan="Protanopia",deutan="Deuteranopia",tritan="Tritanopia")),
-        swatch(preview_colours(p,m),is_grad))))
-  })
-  output$vision_note <- renderText({
-    if(vision_mode()=="normal") "Normal vision" else paste0("Composite shows the least-separated full-severity simulation: ",
-      switch(vision_mode(),protan="protanopia",deutan="deuteranopia",tritan="tritanopia"),
-      ". Simulations do not guarantee accessibility.")
+    swatch(p$colours,is_grad)
   })
   output$gallery <- renderPlot({
-    p <- selected(); print(make_gallery(p$type,preview_colours(p,vision_mode())))
+    p <- selected(); print(make_gallery(p$type,p$colours))
   },width=1050,height=function() round(1050*gallery_dimensions(selected()$type)["height"]/183),
     res=146,bg="white")
   output$r_code <- renderText(scale_code(selected()))

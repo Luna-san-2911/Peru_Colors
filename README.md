@@ -8,7 +8,7 @@ A collection of curated colors for scientific figures, particularly genomics and
 
 ## Explorer
 
-The browser-based Shiny explorer will be available after GitHub Pages is enabled and the Publish explorer workflow is run from main. It uses built-in simulated data only. Select a category, the number of colors (categorical only), a palette, and normal or colorblind preview. Every plot for that category is shown together; the original scale and HEX/RGB/HSL codes are below it.
+The browser-based Shiny explorer will be available after GitHub Pages is enabled and the Publish explorer workflow is run from main. It uses built-in simulated data only. Select a category, the number of colors (categorical only), and a palette. Every plot for that category is shown together; the matching scale and HEX/RGB/HSL codes are below it. Each curated palette has exactly one colorblind-friendly version. Accessibility simulations are used internally during curation, not displayed as alternate palettes.
 
 <!-- BEGIN GENERATED PALETTES -->
 ## Categorical

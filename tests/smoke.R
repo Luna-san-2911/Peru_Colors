@@ -15,32 +15,34 @@ for(p in c(demo_palettes,curated_palettes)) {
   f <- format_colours(p$colours); stopifnot(nrow(f)==length(p$colours))
   eval(parse(text=scale_code(p)))
   if(p$type=="sequential") eval(parse(text=ordered_code(p)))
-  for(mode in c("normal",worst_mode(p))) {
-    col <- preview_colours(p,mode)
-    plots <- make_plots(p$type,col,n_coverage=2500L)
-    stopifnot(length(plots)==counts[p$type])
-    lapply(plots,ggplot_build)
-    output <- tempfile(fileext=".svg")
-    dims <- gallery_dimensions(p$type)
-    ggsave(output,make_gallery(p$type,col,n_coverage=2500L),
-      device=svglite::svglite,width=dims["width"],height=dims["height"],units="mm")
-    stopifnot(file.info(output)$size>1000)
-    unlink(output)
-  }
+  # Accessibility is tested above; public galleries always show the original colors.
+  plots <- make_plots(p$type,p$colours,n_coverage=2500L)
+  stopifnot(length(plots)==counts[p$type])
+  lapply(plots,ggplot_build)
+  output <- tempfile(fileext=".svg")
+  dims <- gallery_dimensions(p$type)
+  ggsave(output,make_gallery(p$type,p$colours,n_coverage=2500L),
+    device=svglite::svglite,width=dims["width"],height=dims["height"],units="mm")
+  stopifnot(file.info(output)$size>1000)
+  unlink(output)
 }
 d <- group_data(4)
 stopifnot(identical(d,group_data(4)))
 stopifnot(length(unique(d$lines$value[d$lines$time==5]))==1)
-# Exercise selection and vision logic on the actual app.
+# Exercise selection and verify the public UI has no vision toggle.
 old <- setwd("app")
 source("app.R",local=TRUE)
+html <- as.character(ui)
+stopifnot(!grepl('id="vision"',html,fixed=TRUE),
+          !grepl('id="vision_note"',html,fixed=TRUE),
+          !grepl("Colorblind preview",html,fixed=TRUE))
 shiny::testServer(server,{
   for(p in catalog) {
     session$setInputs(type=p$type,count=as.character(length(p$colours)),
-      palette=p$id,vision="normal")
-    stopifnot(identical(selected()$id,p$id),vision_mode()=="normal")
-    session$setInputs(vision="cvd")
-    stopifnot(vision_mode() %in% c("protan","deutan","tritan"))
+      palette=p$id)
+    stopifnot(identical(selected()$id,p$id),
+              identical(selected()$colours,p$colours),
+              identical(output$r_code,scale_code(p)))
   }
 })
 setwd(old)
