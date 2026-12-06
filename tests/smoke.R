@@ -30,6 +30,17 @@ d <- group_data(4)
 stopifnot(identical(d,group_data(4)),
   length(unique(d$lines$value[d$lines$time==5]))==1)
 m <- read_manifest(TRUE); stopifnot(length(m$palettes)==length(demo_palettes))
+# Verify populated README output without publishing any development fixtures.
+preview <- readme_content(m$palettes)
+for(p in m$palettes) {
+  stopifnot(any(grepl(p$swatch_path,preview,fixed=TRUE)),
+    !any(grepl(p$figure_path,preview,fixed=TRUE)),
+    all(p$codes$HEX %in% preview),all(p$codes$RGB %in% preview),
+    all(p$codes$HSL %in% preview),p$r_code %in% preview)
+}
+stopifnot(sum(preview=="**HEX**")==length(m$palettes),
+  sum(preview=="**RGB**")==length(m$palettes),
+  sum(preview=="**HSL**")==length(m$palettes))
 prepare_explorer(TRUE)
 if(length(curated_palettes)) {
   release <- read_manifest(FALSE)

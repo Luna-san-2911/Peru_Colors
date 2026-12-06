@@ -65,16 +65,19 @@ readme_content <- function(palettes) {
     entries <- Filter(function(p)p$type==type,palettes)
     if(!length(entries)) body <- c(body,"*Curated palettes coming soon.*","")
     for(p in entries) {
-      body <- c(body,paste0("### ",p$name),"",p$inspiration,"",
-        paste0("**Origin:** ",p$origin," | **Source:** ",p$source,
-          if(nzchar(p$source_url)) paste0(" ([reference](",p$source_url,"))") else ""),"")
-      if(nzchar(p$attribution)) body <- c(body,p$attribution,"")
-      body <- c(body,paste0("![",p$name," color swatches](",p$swatch_path,")"),"",
-        paste0("**HEX:** ",paste(p$colours,collapse=" | ")),"",
-        paste0("![",p$name," scientific plot gallery](",p$figure_path,")"),"",
-        paste0(fence,"r"),p$r_code,fence,"")
-      if(type=="sequential") body <- c(body,"For four ordered factor levels:","",
+      body <- c(body,paste0("### ",p$name),"",
+        paste0("![",p$name," color swatches](",p$swatch_path,")"),"",
+        "**ggplot2**","",paste0(fence,"r"),p$r_code,fence,"")
+      if(type=="sequential") body <- c(body,"**ggplot2 (four ordered factor levels)**","",
         paste0(fence,"r"),p$ordered_code,fence,"")
+      # Separate plain-text code blocks give each format its own native GitHub
+      # copy control. Values follow exactly the displayed palette order.
+      for(fmt in c("HEX","RGB","HSL")) {
+        body <- c(body,paste0("**",fmt,"**"),"",paste0(fence,"text"),
+          p$codes[[fmt]],fence,"")
+      }
+      # Required credits remain visible when the source license requires them.
+      if(nzchar(p$attribution)) body <- c(body,p$attribution,"")
     }
   }
   c(old[seq_len(a)],body,old[seq.int(b,length(old))])
