@@ -56,6 +56,7 @@ jobs:
             build/session-info.txt
             build/installed-versions.csv
             build/browser-*.png
+            build/gallery-*.png
             build/http.log
       - uses: actions/upload-artifact@v4
         if: always()

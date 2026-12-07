@@ -780,8 +780,6 @@ hsl(194, 58.8%, 32.4%)
 
 <!-- END GENERATED PALETTES -->
 
-[Sources and palette inspirations](CURATION.md) · [Development](DEVELOPMENT.md)
-
 ## See the colors in action
 
 [Open the Shiny palette explorer](https://luna-san-2911.github.io/Peru_Colors/) to compare these **review candidates** across scientific plots.

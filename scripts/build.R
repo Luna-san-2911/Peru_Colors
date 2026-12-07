@@ -95,8 +95,6 @@ readme_content <- function(palettes,preview=FALSE) {
           p$codes[[fmt]],fence,"")
       }
       body <- c(body,"</details>","")
-      # Required credits remain visible when the source license requires them.
-      if(nzchar(p$attribution)) body <- c(body,p$attribution,"")
     }
   }
   c(old[seq_len(a)],body,old[seq.int(b,length(old))])

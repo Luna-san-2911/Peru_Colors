@@ -79,15 +79,11 @@ validate_catalog <- function(palettes,require_approval=TRUE) {
   stopifnot(!anyDuplicated(ids))
   for(p in palettes) {
     check_structure(p)
-    for(field in c("origin","source","source_url","attribution")) {
+    for(field in c("origin","inspiration")) {
       value <- p[[field]]
-      if(!is.character(value)||length(value)!=1L||is.na(value))
-        stop("Missing palette provenance field ",field,": ",p$id)
+      if(!is.character(value)||length(value)!=1L||is.na(value)||!nzchar(trimws(value)))
+        stop("Missing palette description field ",field,": ",p$id)
     }
-    if(!nzchar(p$origin)||!nzchar(p$source))
-      stop("Palette origin and source description are required: ",p$id)
-    if(nzchar(p$source_url)&&!grepl("^https?://",p$source_url))
-      stop("Source URL must be HTTP(S): ",p$id)
     if(require_approval && (!isTRUE(p$approved)||!assess_palette(p)$pass))
       stop("Palette not approved or did not pass screening: ",p$id)
   }
