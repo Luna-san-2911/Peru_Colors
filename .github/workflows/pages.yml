@@ -35,7 +35,14 @@ jobs:
       - run: Rscript tests/curation.R
       - run: Rscript scripts/export_app.R --preview
       - name: Verify exported site entry point
-        run: test -s build/site/index.html
+        run: |
+          test -s build/site/index.html
+          release="$(cat build/site/revision.txt)"
+          test "$release" = "v-${GITHUB_SHA:0:12}"
+          test -s "build/site/$release/app.json"
+          test -s "build/site/$release/index.html"
+          test ! -e build/site/app.json
+          echo "Versioned release: $release"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/site

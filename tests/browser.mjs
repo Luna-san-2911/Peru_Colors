@@ -23,6 +23,11 @@ try {
   // FrameLocator follows the iframe across the service-worker startup reload.
   const app = page.frameLocator("#root iframe.app-frame");
   await app.locator("#type").waitFor({state:"visible",timeout:180000});
+  const revision=(process.env.GITHUB_SHA||"local").slice(0,12);
+  assert.ok(new URL(page.url()).pathname.endsWith("/v-"+revision+"/"),
+    "Root must open the current versioned release");
+  assert.equal((await app.locator("#site_revision").innerText()).trim(),revision,
+    "The running app must be from this deployment");
   const handle = await page.locator("#root iframe.app-frame").elementHandle();
   const frame = await handle.contentFrame();
   assert.ok(frame,"Shinylive viewer frame is unavailable");

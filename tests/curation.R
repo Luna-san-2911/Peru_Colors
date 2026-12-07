@@ -37,6 +37,11 @@ for(p in proposed_palettes) {
     all(grepl('font-family: Arial, Helvetica, "Liberation Sans", sans-serif;',text_lines,fixed=TRUE)))
   sizes <- as.numeric(sub(".*font-size: ([0-9.]+)px;.*","\\1",text_lines))
   stopifnot(all(is.finite(sizes)),all(sizes>=4.99 & (sizes<=7.01 | abs(sizes-8)<.01)))
+  if(p$type=="categorical") {
+    # A complete lower row must have its axis and third genome labels.
+    stopifnot(any(grepl(">Accessions</text>",text_lines,fixed=TRUE)),
+      any(grepl(">Genome 3</text>",text_lines,fixed=TRUE)))
+  }
   if(p$type=="sequential") stopifnot(!any(grepl("coverage",text_lines,ignore.case=TRUE)))
   if(p$type=="diverging") stopifnot(any(grepl("Coverage scatterplot",text_lines,fixed=TRUE)))
 }

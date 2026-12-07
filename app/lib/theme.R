@@ -32,7 +32,10 @@ nature_theme <- function() {
       plot.background=ggplot2::element_rect(fill="white",colour=NA))
 }
 diagram_theme <- function() nature_theme()+ggplot2::theme(
-  axis.title=ggplot2::element_blank(),axis.text=ggplot2::element_blank(),
+  axis.title=ggplot2::element_blank(),
+  axis.title.x=ggplot2::element_blank(),axis.title.y=ggplot2::element_blank(),
+  axis.text=ggplot2::element_blank(),
+  axis.text.x=ggplot2::element_blank(),axis.text.y=ggplot2::element_blank(),
   axis.line=ggplot2::element_blank(),axis.ticks=ggplot2::element_blank(),
   axis.ticks.length=grid::unit(0,"mm"),
   plot.margin=ggplot2::margin(.45,.45,.45,.45,unit="mm"))

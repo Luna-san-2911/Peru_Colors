@@ -162,33 +162,46 @@ make_plots <- function(type,colours,n_coverage=25000L,rasterize=identity) {
     diverging=diverging_plots(colours,n_coverage,rasterize),
     binary=binary_plots(colours,rasterize),stop("Unknown palette type"))
 }
+# Independent grid viewports give every panel a fixed share of the final
+# figure. Unlike nested fixed-aspect patchworks, a large square diagram
+# cannot force a lower row outside the 183 x 170 mm canvas.
 make_gallery <- function(type,colours,n_coverage=25000L,rasterize=identity) {
   p <- make_plots(type,colours,n_coverage,rasterize)
-  # Assemble rows independently: axis/legend widths from unrelated rows must
-  # not force the square Circos, tree or network panels into a small cell.
-  row <- function(keys,widths=NULL) patchwork::wrap_plots(
-    plotlist=unname(p[keys]),nrow=1,widths=widths)
   if(type=="categorical") {
-    rows <- list(
-      row(c("pca","bar","density")),
-      row(c("line","box","lollipop")),
-      row(c("circos","tree","network"),c(1,1,1)),
-      row(c("ancestry","synteny"),c(1.1,1)))
-    heights <- c(1,1,1.75,.72)
+    keys <- list(c("pca","bar","density"),c("line","box","lollipop"),
+      c("circos","tree","network"),c("ancestry","synteny"))
+    widths <- list(c(1,1,1),c(1,1,1),c(1,1,1),c(1.1,1))
+    heights <- c(39,38,61,31)
   } else if(type=="sequential") {
-    rows <- list(row(c("hic","ordered"),c(.85,1.15)),
-      row(c("regional","go"),c(1.08,.92)))
+    keys <- list(c("hic","ordered"),c("regional","go"))
+    widths <- list(c(.85,1.15),c(1.08,.92))
     heights <- c(1,1)
   } else if(type=="diverging") {
-    rows <- list(row(c("expression","volcano")),
-      row(c("ma","correlation"),c(1.12,.88)),p$coverage)
-    heights <- c(1,1.15,.75)
+    keys <- list(c("expression","volcano"),c("ma","correlation"),"coverage")
+    widths <- list(c(1,1),c(1.08,.92),1)
+    heights <- c(1,1.15,.85)
   } else {
-    rows <- list(row(c("pca","density","box")),p$pav,p$manhattan)
+    keys <- list(c("pca","density","box"),"pav","manhattan")
+    widths <- list(c(1,1,1),1,1)
     heights <- c(1.25,.72,.85)
   }
-  patchwork::wrap_plots(plotlist=rows,ncol=1,heights=heights)+
-    patchwork::plot_annotation(tag_levels="a",theme=theme(
-      plot.margin=margin(.5,.5,.5,.5,unit="mm"),
-      plot.background=element_rect(fill="white",colour=NA)))
+  stopifnot(identical(unlist(keys,use.names=FALSE),names(p)))
+  tag <- 0L
+  rows <- lapply(seq_along(keys),function(i) {
+    panels <- lapply(seq_along(keys[[i]]),function(j) {
+      tag <<- tag+1L
+      plot <- p[[keys[[i]][j]]]+labs(tag=letters[tag])
+      grid::grobTree(ggplotGrob(plot),
+        vp=grid::viewport(layout.pos.row=1,layout.pos.col=j))
+    })
+    grid::gTree(children=do.call(grid::gList,panels),
+      vp=grid::viewport(layout.pos.row=i,layout.pos.col=1,
+        layout=grid::grid.layout(1,length(panels),
+          widths=grid::unit(widths[[i]],"null"))))
+  })
+  grid::gTree(children=do.call(grid::gList,rows),
+    vp=grid::viewport(width=grid::unit(1,"npc")-grid::unit(1,"mm"),
+      height=grid::unit(1,"npc")-grid::unit(1,"mm"),
+      layout=grid::grid.layout(length(rows),1,
+        heights=grid::unit(heights,"null"))))
 }

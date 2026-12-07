@@ -23,3 +23,8 @@
 - Keep the 13-condition numerical accessibility screen and human-review gate.
   Candidate colors remain explicitly labeled as a review preview. Do not
   promote unapproved colors or weaken thresholds to publish them.
+
+The gallery uses independent row and panel viewports to keep each complete
+plot within its allocated physical dimensions. Each Pages deployment contains
+only one freshly exported commit-versioned Shinylive release, with the stable
+root redirecting to that release. The build ID is shown in the site footer.

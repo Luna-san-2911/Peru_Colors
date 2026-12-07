@@ -1,6 +1,7 @@
 # This source file is staged by scripts/prepare_app.R. Only Shiny is needed at runtime.
 library(shiny)
 source("catalog.R",local=TRUE)
+if(!exists("site_revision",inherits=FALSE)) site_revision <- "local"
 palette_types <- unique(vapply(catalog,function(p)p$type,character(1)))
 type_choices <- setNames(palette_types,unname(type_names[palette_types]))
 copy_button <- function(id,label="Copy") tags$button(type="button",class="copy-button",
@@ -32,7 +33,8 @@ ui <- fluidPage(
       verbatimTextOutput("r_code"),uiOutput("ordered_ui")),
     tags$section(class="panel",tags$h2("Color codes"),
       uiOutput("colour_table")),
-    tags$footer("Peru Colors | Reproducible scientific color previews")))
+    tags$footer("Peru Colors | Reproducible scientific color previews | Build ",
+      tags$span(id="site_revision",site_revision))))
 server <- function(input,output,session) {
   eligible_type <- reactive({req(input$type);Filter(function(p)p$type==input$type,catalog)})
   output$count_control <- renderUI({
