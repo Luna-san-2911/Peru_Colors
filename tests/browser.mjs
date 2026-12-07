@@ -61,6 +61,9 @@ try {
         rgb.includes("rgb(")&&hsl.includes("hsl(");
     },{type,id,count},{timeout:60000});
     assert.equal(await app.locator("#vision").count(),0);
+    assert.equal(await app.locator("#palette_header a").count(),0,"No palette-source links");
+    assert.ok((await app.locator("#palette_description").innerText()).trim().length>0,"Description retained");
+    assert.match(await app.locator("body").evaluate(el=>getComputedStyle(el).fontFamily),/Arial/);
     assert.equal(await app.locator("input[type=file]").count(),0);
     console.log("Verified",type,id);
   }
@@ -90,8 +93,11 @@ try {
     assert.equal(await app.locator(".status").count(),0);
     for(const [type,id,count] of draft) {
       await verify(type,id,count);
-      if(id==="polleras")
+      if(id==="polleras") {
         await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
+      }
+      if(["polleras","chinancocha","amazonia","helena"].includes(id))
+        await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
     }
     // Switching back to categorical must reconstruct the count selector.
     await verify("categorical","mantos-paracas",3);

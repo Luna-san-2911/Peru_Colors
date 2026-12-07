@@ -13,6 +13,7 @@ for(p in catalog) {
   fig <- make_gallery(p$type,p$colours,n_coverage=100000L,rasterize=rasterize)
   ggsave(paths[1],fig,device=svglite::svglite,
     width=dim["width"],height=dim["height"],units="mm",bg="white")
+  set_svg_font_stack(paths[1])
   cols <- if(p$type %in% c("sequential","diverging")) gradient_sample(p$colours,256) else p$colours
   strip <- ggplot(data.frame(x=seq_along(cols),hex=cols),aes(x,1,fill=hex))+
     geom_tile()+scale_fill_identity()+scale_x_continuous(expand=c(0,0))+

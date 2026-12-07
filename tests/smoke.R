@@ -1,7 +1,14 @@
 source("scripts/load.R")
 source("scripts/build.R")
 validate_catalog(curated_palettes)
-counts <- c(categorical=11L,sequential=5L,diverging=5L,binary=5L)
+counts <- c(categorical=11L,sequential=4L,diverging=5L,binary=5L)
+stopifnot(sum(counts)==25L,identical(figure_font,"Arial"))
+expected_titles <- list(
+  categorical=c("Scatterplot","Grouped barplot","Density plot","Line plot","Boxplot",
+    "Lollipop plot","Circos plot","Phylogenetic tree","Community network","Stacked barplot","Riparian plot"),
+  sequential=c("Heatmap","Grouped barplot","Regional scatterplot","Bubble plot"),
+  diverging=c("Heatmap","Volcano plot","MA plot","Correlation heatmap","Coverage scatterplot"),
+  binary=c("Scatterplot","Density plot","Boxplot","Presence–absence heatmap","Manhattan plot"))
 bad <- fixture("duplicate","binary",c("#FFFFFF","#FFFFFF"))
 bad$approved <- TRUE
 stopifnot(inherits(try(validate_catalog(list(bad)),silent=TRUE),"try-error"))
@@ -23,7 +30,10 @@ for(p in c(demo_palettes,curated_palettes)) {
       gradient_sample(p$colours,101)))
   if(p$type=="sequential") eval(parse(text=ordered_code(p)))
   plots <- make_plots(p$type,p$colours,n_coverage=2500L)
-  stopifnot(length(plots)==counts[p$type])
+  stopifnot(length(plots)==counts[p$type],
+    identical(unname(vapply(plots,function(x)x$labels$title,character(1))),expected_titles[[p$type]]),
+    gallery_dimensions(p$type)[["width"]]==183,
+    gallery_dimensions(p$type)[["height"]]<=170)
   lapply(plots,ggplot_build)
 }
 d <- group_data(4)
