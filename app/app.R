@@ -1,4 +1,4 @@
-# This source file is staged by scripts/prepare_app.R. Only Shiny is needed at runtime.
+# Staged by scripts/export_app.R. Only Shiny is required in the browser.
 library(shiny)
 source("catalog.R",local=TRUE)
 if(!exists("site_revision",inherits=FALSE)) site_revision <- "local"
@@ -13,11 +13,9 @@ ui <- fluidPage(
       tags$div(class="eyebrow","PERU COLORS / SCIENTIFIC PALETTES"),
       tags$h1("Colors of ",tags$span(class="accent-text","Peru")),
       tags$p("Scientific palettes inspired by Peruvian landscapes, biodiversity and culture."),
-      tags$a(href="https://github.com/Luna-san-2911/Peru_Colors","GitHub repository"),
-      if(demo) tags$p(class="notice",id="demo_notice",
-        "Development preview only. These fixtures are not approved or curated Peruvian palettes."),
-      if(review_mode) tags$p(class="notice",id="curation_notice",
-        "Review preview: 17 candidate palettes; three still need accessibility refinement.")),
+      tags$a(href="https://github.com/Luna-san-2911/Peru_Colors","R package on GitHub"),
+      tags$p(class="muted",id="catalog_notice",
+        paste(length(catalog),"palettes screened under simulated color vision deficiencies."))),
     tags$section(class="panel controls",
       tags$div(class="control-grid",
         selectInput("type","Palette category",choices=type_choices,selectize=FALSE),
@@ -28,7 +26,7 @@ ui <- fluidPage(
       tags$p(class="muted","Simulated data. All panels were generated in ggplot2."),
       uiOutput("figure_link")),
     tags$section(class="panel",tags$h2("Use in ggplot2"),
-      tags$p(class="muted","Add this scale to your plot with +. The code uses the colors displayed above."),
+      tags$p(class="muted","Install perucolors from GitHub, then add either scale to your plot with +. Use color for points and lines, fill for bars and heatmaps."),
       tags$div(class="code-header",tags$span("R"),copy_button("r_code","Copy R code")),
       verbatimTextOutput("r_code"),uiOutput("ordered_ui")),
     tags$section(class="panel",tags$h2("Color codes"),
@@ -72,7 +70,7 @@ server <- function(input,output,session) {
   output$palette_header <- renderUI({
     p <- selected()
     tags$div(tags$h2(p$name),tags$p(class="muted",id="palette_description",p$inspiration),
-      if(!demo && !review_mode) tags$p(class="status","Passed project accessibility screening and human review."))
+      tags$p(class="status","Passed the project color vision screening; assess accessibility in the final figure."))
   })
   output$swatches <- renderUI({
     p <- selected()
@@ -91,7 +89,7 @@ server <- function(input,output,session) {
   output$ordered_ui <- renderUI({
     code <- selected()$ordered_code
     if(is.null(code)) return(NULL)
-    tags$div(tags$p("For four ordered factor levels (as in the factorial barplot):"),
+    tags$div(tags$p("For up to four ordered factor levels (as in the grouped barplot):"),
       tags$div(class="code-header",tags$span("R"),copy_button("ordered_code","Copy ordered scale")),
       tags$pre(id="ordered_code",code))
   })

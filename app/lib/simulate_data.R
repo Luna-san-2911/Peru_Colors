@@ -181,16 +181,6 @@ coverage_data <- function(n=25000L) {
   depth <- .38*sin(x/5)+.16*cos(x*1.4)+rnorm(n,0,.36+.1*sin(x*.7)^2)
   data.frame(x=x,depth=depth)
 }
-density_counts <- function(d,bins=85L) {
-  ix <- as.integer(cut(d$x,bins,include.lowest=TRUE))
-  iy <- as.integer(cut(d$depth,bins,include.lowest=TRUE))
-  key <- ix+(iy-1L)*bins
-  mat <- matrix(tabulate(key,nbins=bins*bins),bins,bins)
-  pad <- matrix(0,bins+2,bins+2); pad[2:(bins+1),2:(bins+1)] <- mat
-  smooth <- matrix(0,bins,bins)
-  for(a in 0:2) for(b in 0:2) smooth <- smooth+pad[(1:bins)+a,(1:bins)+b]
-  d$density <- smooth[cbind(ix,iy)]; d
-}
 de_data <- function() {
   set.seed(2263); n <- 1800; mean <- exp(runif(n,0,9))
   fc <- rnorm(n,0,1)+sample(c(-2,0,2),n,TRUE,prob=c(.1,.8,.1))

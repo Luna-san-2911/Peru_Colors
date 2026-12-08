@@ -1,4 +1,10 @@
-build/
 .Rhistory
 .RData
 .Rproj.user/
+.Ruserdata
+*.Rproj
+/build/
+/node_modules/
+/perucolors.Rcheck/
+/perucolors_*.tar.gz
+Rplots.pdf

@@ -1,4 +1,4 @@
-name: Publish Shiny palette review
+name: Publish palette gallery
 on:
   push:
     branches: [main]
@@ -28,12 +28,10 @@ jobs:
       - name: System dependencies
         run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libcairo2-dev fonts-liberation
       - run: Rscript scripts/install.R
-      - run: Rscript scripts/candidate_swatches.R --check
-      - run: Rscript scripts/readme_preview.R --check
-      # Explicit curation preview, NOT the approved production catalog.
-      - run: Rscript scripts/generate_gallery.R --preview
-      - run: Rscript tests/curation.R
-      - run: Rscript scripts/export_app.R --preview
+      - run: Rscript scripts/swatches.R --check
+      - run: Rscript scripts/generate_gallery.R
+      - run: Rscript tests/website/gallery.R
+      - run: Rscript scripts/export_app.R
       - name: Verify exported site entry point
         run: |
           test -s build/site/index.html
@@ -54,6 +52,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish labeled review preview
+      - name: Publish gallery
         id: deployment
         uses: actions/deploy-pages@v4

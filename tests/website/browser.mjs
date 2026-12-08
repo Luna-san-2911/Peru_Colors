@@ -54,14 +54,14 @@ try {
       const hex=(document.querySelector("#codes_hex")?.textContent||"").trim().split(/\s+/);
       const rgb=document.querySelector("#codes_rgb")?.textContent||"";
       const hsl=document.querySelector("#codes_hsl")?.textContent||"";
-      const discrete=type==="categorical"||type==="binary";
       return document.querySelector("#type")?.value===type&&
         document.querySelector("#palette")?.value===id&&
         (count===null||document.querySelector("#count")?.value===String(count))&&
         img?.complete&&img.naturalWidth>0&&img.getAttribute("src")?.endsWith(path+".svg")&&
         strip?.complete&&strip.naturalWidth>0&&strip.getAttribute("src")?.endsWith(path+"-swatches.svg")&&
-        code.includes(discrete?"scale_colour_manual":"scale_colour_gradientn")&&
-        hex.length>=2&&hex.every(c=>/^#[0-9A-F]{6}$/i.test(c)&&code.toUpperCase().includes(c.toUpperCase()))&&
+        code.includes('scale_color_peru("'+id+'")')&&
+        code.includes('scale_fill_peru("'+id+'")')&&
+        hex.length>=2&&hex.every(c=>/^#[0-9A-F]{6}$/i.test(c))&&
         (count===null||hex.length===count)&&
         rgb.includes("rgb(")&&hsl.includes("hsl(");
     },{type,id,count},{timeout:60000});
@@ -73,51 +73,33 @@ try {
     console.log("Verified",type,id);
   }
 
-  if(process.env.PERU_CATALOG==="preview") {
-    const draft = [
-      ["categorical","mantos-paracas",3],
-      ["categorical","textil-de-chinchero",4],
-      ["categorical","vinicunca-estratos",4],
-      ["categorical","retablo-ayacuchano",4],
-      ["categorical","arte-chicha",5],
-      ["categorical","polleras",5],
-      ["categorical","shipibo-konibo",5],
-      ["sequential","chinancocha",null],
-      ["sequential","orconcocha",null],
-      ["sequential","maiz-morado",null],
-      ["sequential","papa-morada",null],
-      ["diverging","vinicunca-divergente",null],
-      ["diverging","amazonia",null],
-      ["binary","gallito-de-las-rocas",null],
-      ["binary","helena",null],
-      ["binary","cantuta",null],
-      ["binary","playa-roja",null]
-    ];
-    assert.equal(draft.length,17);
-    assert.equal(await app.locator("#curation_notice").count(),1);
-    assert.equal(await app.locator(".status").count(),0);
-    for(const [type,id,count] of draft) {
-      await verify(type,id,count);
-      if(id==="polleras") {
-        await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
-      }
-      if(["polleras","chinancocha","amazonia","helena"].includes(id))
-        await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
-    }
-    // Switching back to categorical must reconstruct the count selector.
-    await verify("categorical","mantos-paracas",3);
-    console.log("All 17 unapproved curation palettes verified in Chromium.");
-  } else {
-    await verify("categorical","3",3);
-    await verify("categorical","4",4);
-    await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
-    await verify("categorical","5",5);
-    await verify("sequential","sequential");
-    await verify("diverging","diverging");
-    await verify("binary","binary");
-    await verify("categorical","3",3);
-    console.log("All six development fixtures verified in Chromium.");
+  const released = [
+    ["categorical","mantos-paracas",3],
+    ["categorical","textil-de-chinchero",4],
+    ["categorical","vinicunca-estratos",4],
+    ["categorical","retablo-ayacuchano",4],
+    ["categorical","arte-chicha",5],
+    ["categorical","polleras",5],
+    ["categorical","shipibo-konibo",5],
+    ["sequential","chinancocha",null],
+    ["sequential","orconcocha",null],
+    ["sequential","papa-morada",null],
+    ["diverging","vinicunca-divergente",null],
+    ["binary","gallito-de-las-rocas",null],
+    ["binary","cantuta",null],
+    ["binary","playa-roja",null]
+  ];
+  assert.equal(released.length,14);
+  assert.match(await app.locator("#catalog_notice").innerText(),/14 palettes/);
+  for(const [type,id,count] of released) {
+    await verify(type,id,count);
+    if(id==="polleras")
+      await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
+    if(["polleras","chinancocha","vinicunca-divergente","playa-roja"].includes(id))
+      await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
   }
+  await verify("categorical","mantos-paracas",3);
+  console.log("All 14 package palettes verified in Chromium.");
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"build/browser-mobile.png",fullPage:true});
 } catch(error) {
