@@ -101,6 +101,6 @@ render_test <- function(device, plot) {
 }
 render_test(grDevices::pdf,p+theme_nature(base_family="sans")+labs(tag="a"))
 if (isTRUE(capabilities("cairo"))) {
-  render_test(grDevices::cairo_pdf,p+t+labs(tag="a"))
+  render_test(grDevices::cairo_pdf,p+theme_nature(base_family="sans")+labs(tag="a"))
 }
 stopifnot(nzchar(system.file("examples","publication-figures.R",package="perucolors")))
