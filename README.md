@@ -1,13 +1,13 @@
 # Peru Colors
 
-**Peruvian color palettes & scientific figure themes for R**
+**Peruvian color palettes & Nature figure styling for R**
 
 [![R package checks](https://github.com/Luna-san-2911/Peru_Colors/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/Luna-san-2911/Peru_Colors/actions/workflows/R-CMD-check.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE.md)
 
 An R package inspired by the colors of Peru's landscapes, biodiversity and
-cultural heritage. Use the palettes independently of the four journal-specific
-`ggplot2` themes.
+cultural heritage. Use the palettes on their own or combine them with
+`theme_nature()` for publication-ready scientific plots.
 
 **[Explore every palette in the interactive gallery](https://luna-san-2911.github.io/Peru_Colors/)** ·
 [Report an issue](https://github.com/Luna-san-2911/Peru_Colors/issues)
@@ -109,27 +109,27 @@ Use `reverse = TRUE` to reverse a palette. Standard ggplot2 scale arguments
 such as `limits`, `breaks`, `labels` and `na.value` are supported.
 For stable group assignments, explicitly set the discrete scale limits.
 
-## Journal-specific figure themes
+## Nature figure theme
 
-All themes are independent of the color scales. Choose the theme according to
-the journal receiving the figure, not the palette.
+`theme_nature()` follows the
+[Nature research figure guide](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/).
+It works independently of the Peru Colors palettes, including with standard
+ggplot2 color scales.
 
-| Function | Default text | Panel tag | Axis/tick stroke | Figure width (mm) |
-|:--|:--|:--|:--|:--|
-| `theme_nature()` | 7 pt titles, 6 pt labels | 8 pt bold, a/b/c | 0.5 pt | 89 / 183 |
-| `theme_science()` | 7 pt | 10 pt bold, A/B/C | 0.5 pt | 57 / 121 / 184 |
-| `theme_cell()` | 7 pt | 8 pt bold, A/B/C | 0.75 pt | 85 / 114 / 174* |
-| `theme_pnas()` | 8 pt | 10 pt bold, A/B/C | 0.5 pt | approx. 90 / 110 / 180 |
+| Element | Default |
+|:--|:--|
+| Font | Arial |
+| Axis and plot titles | 7 pt |
+| Axis labels and legends | 6 pt |
+| Panel tags | 8 pt, bold lowercase |
+| Axis and tick strokes | 0.5 pt |
+| Tick length | 0.65 mm |
+| Background and text | White and black, no gridlines |
+| Margins | Compact |
 
-*Cell preset is provisional: the live Cell Press figure guide could not be
-retrieved during verification. Check the target journal's current requirements.
-
-Themes use the device's portable sans-serif family by default. Specify
-`base_family = "Arial"` or `"Helvetica"` when the font is installed.
-The stroke and tick-length defaults are package choices within (or informed by)
-the published recommendations, not claims that every journal mandates them.
-Panel letters are supplied by the user, for example `labs(tag = "a")` for
-Nature or `labs(tag = "A")` for Science.
+The stroke width and tick length are package choices, not mandatory Nature
+values. Supply lowercase panel letters yourself, for example `labs(tag = "a")`.
+Keep ordinary text within Nature's 5–7 pt range at the final figure size.
 
 ```r
 p <- ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
@@ -138,17 +138,29 @@ p <- ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
   labs(x = "Sepal length (cm)", y = "Petal length (cm)", tag = "a") +
   theme_nature()
 
-# Export at the final physical figure size (example: Nature single column).
-# Choose Arial/Helvetica if installed and inspect the embedded fonts.
+# Export at the final physical figure size (Nature single column).
+# Use a Cairo-capable R installation and an installed Arial font.
 ggsave("figure.pdf", p, device = grDevices::cairo_pdf,
        width = 89, height = 65, units = "mm")
 ```
 
-A theme does not set geometry sizes, axis ranges, panel composition, font
-embedding or raster resolution. Always inspect the exported figure at its
-final size. The installed plotting template can be found with
+Arial is the default family, not a bundled font. Install it separately for
+final publication artwork and check the actual embedded font. A graphics
+device without Arial support (for example, the standard PDF device's
+built-in fonts) can require `theme_nature(base_family = "sans")` for a
+portable preview. A device may substitute another font; this is not a
+guarantee that the exported font is Arial.
+
+Nature's main-figure sizes are 89 mm (single column) or 183 mm (double
+column), with a maximum height of 170 mm. Keep text and lines editable in
+vector PDF/EPS artwork and use at least 450 dpi for raster images included
+in the final export. A theme cannot control geometry sizes, axis ranges,
+panel composition, file dimensions, font embedding or raster resolution.
+Inspect the exported figure at its final size.
+
+The installed plotting template can be found with
 `system.file("examples", "publication-figures.R", package = "perucolors")`.
-See `?theme_nature` for journal guidance, links and export recommendations.
+See `?theme_nature` for details.
 
 ## Citation
 

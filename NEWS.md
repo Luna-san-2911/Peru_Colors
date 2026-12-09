@@ -3,7 +3,7 @@
 * Introduces the initial R package with 14 screened palettes and their original
   Peruvian inspiration descriptions.
 * Adds `peru_palettes()`, `scale_color_peru()` and `scale_fill_peru()`.
-* Adds separate Nature, Science, Cell and PNAS figure themes.
+* Adds the independent `theme_nature()` figure theme with Arial typography.
 * Keeps the interactive gallery on GitHub Pages; website dependencies and
   generated assets are excluded from the source package.
 * Three design candidates remain unreleased until their accessibility screening

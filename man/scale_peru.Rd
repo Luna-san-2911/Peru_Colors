@@ -55,7 +55,7 @@ d <- data.frame(x = 1:6, y = c(1, 3, 2, 4, 5, 4),
 ggplot(d, aes(x, y, color = group)) +
   geom_point() +
   scale_color_peru("mantos-paracas") +
-  theme_nature()
+  theme_nature(base_family = "sans")
 
 z <- expand.grid(x = 1:3, y = 1:3)
 z$value <- seq(-2, 2, length.out = 9)

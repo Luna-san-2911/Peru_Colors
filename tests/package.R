@@ -3,7 +3,7 @@ library(ggplot2)
 
 stopifnot(setequal(getNamespaceExports("perucolors"),
   c("peru_palettes","scale_color_peru","scale_fill_peru",
-    "theme_nature","theme_science","theme_cell","theme_pnas")))
+    "theme_nature")))
 expect_error <- function(expr, pattern) {
   e <- tryCatch({force(expr); NULL}, error = identity)
   stopifnot(inherits(e, "error"),
@@ -74,21 +74,33 @@ stopifnot(identical(a,rev(b)),length(unique(a))==4L)
 too_many <- ggplot(data.frame(x=1:5,y=1,value=factor(1:5)),aes(x,y,fill=value))+geom_tile()
 expect_error(ggplot_build(too_many+scale_fill_peru("chinancocha",discrete=TRUE)), "at most four")
 
-themes <- list(theme_nature(),theme_science(),theme_cell(),theme_pnas())
-for (i in seq_along(themes)) {
-  t <- themes[[i]]
-  stopifnot(inherits(t,"theme"),inherits(t$panel.grid,"element_blank"),
-    t$plot.tag$face=="bold", t$axis.text$colour=="black",
-    t$axis.line$linewidth > 0, t$axis.ticks$linewidth > 0,
-    t$plot.background$fill=="white",
-    t$plot.tag$size==c(8,10,8,10)[i])
-  ggplotGrob(p+t+labs(tag=if(i==1L) "a" else "A"))
-}
-stopifnot(themes[[1]]$axis.text$size==6,
-  themes[[2]]$axis.text$size==7,
-  inherits(themes[[2]]$plot.title,"element_blank"),
-  themes[[3]]$axis.line$linewidth>themes[[1]]$axis.line$linewidth,
-  themes[[4]]$axis.text$size==8,
-  theme_nature(base_family="mono")$text$family=="mono")
+# Verify the exact requested default without requiring proprietary fonts.
+t <- theme_nature()
+stopifnot(inherits(t,"theme"),inherits(t$panel.grid,"element_blank"),
+  identical(t$text$family,"Arial"),
+  t$axis.title$size==7, t$axis.text$size==6,
+  t$legend.title$size==6, t$legend.text$size==6,
+  t$plot.title$size==7, t$plot.tag$size==8,
+  t$plot.tag$face=="bold", t$axis.text$colour=="black",
+  isTRUE(all.equal(t$axis.line$linewidth,0.5*25.4/(72*0.75))),
+  isTRUE(all.equal(t$axis.ticks$linewidth,0.5*25.4/(72*0.75))),
+  t$plot.background$fill=="white",
+  theme_nature(base_family="sans")$text$family=="sans")
 expect_error(theme_nature(line_width=0),"must be positive")
+expect_error(theme_nature(base_size=1),"base_size is too small")
+
+# Base PDF has a portable generic font family, unlike the Arial default.
+# Test actual drawing on PDF and, where available, the Cairo device that
+# resolves system fonts. Cairo may substitute a compatible installed font.
+render_test <- function(device, plot) {
+  path <- tempfile(fileext=".pdf")
+  on.exit(unlink(path),add=TRUE)
+  device(path,width=89/25.4,height=65/25.4)
+  tryCatch(print(plot),finally=grDevices::dev.off())
+  stopifnot(file.info(path)$size>0)
+}
+render_test(grDevices::pdf,p+theme_nature(base_family="sans")+labs(tag="a"))
+if (isTRUE(capabilities("cairo"))) {
+  render_test(grDevices::cairo_pdf,p+t+labs(tag="a"))
+}
 stopifnot(nzchar(system.file("examples","publication-figures.R",package="perucolors")))

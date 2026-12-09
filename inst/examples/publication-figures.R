@@ -1,6 +1,5 @@
-# Minimal reusable template: source interactively, then choose your target
-# journal and export at its final physical dimensions. No files are written
-# automatically by this example.
+# Minimal Nature plotting template. Source interactively and export at
+# final physical dimensions. No files are written automatically.
 library(ggplot2)
 library(perucolors)
 
@@ -21,16 +20,15 @@ p <- ggplot(d, aes(treatment, response, fill = treatment)) +
   labs(x = "Treatment", y = "Response (units)") +
   theme(legend.position = "none")
 
-# Select a theme independently of the palette. Use an installed Arial or
-# Helvetica family for final journal export where required.
+# Arial is the default. Install Arial and use a compatible graphics device
+# for final artwork; no font files are distributed with perucolors.
 nature <- p + theme_nature() + theme(legend.position = "none") + labs(tag = "a")
-science <- p + theme_science() + theme(legend.position = "none") + labs(tag = "A")
-cell <- p + theme_cell() + theme(legend.position = "none") + labs(tag = "A")
-pnas <- p + theme_pnas() + theme(legend.position = "none") + labs(tag = "A")
 
-# Export manually after inspecting the plot, e.g.:
+# Export manually after inspecting the plot, for example:
 # ggsave("figure.pdf", nature, device = grDevices::cairo_pdf,
 #        width = 89, height = 70, units = "mm")
-# For Science, check that data symbols are >= 6 pt at final size.
-# For PNAS, verify the zero-axis policy and the figure's statistical labels.
-# Inspect font embedding, raster DPI, overlapping marks and figure caption.
+# Use 183 mm for double-column figures; maximum height is 170 mm.
+# Check font embedding, editable text, line widths, at least 450 dpi for
+# raster images, overlapping marks and figure captions.
+# For a preview on a device without Arial support:
+# nature + theme_nature(base_family = "sans") + theme(legend.position = "none")

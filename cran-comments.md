@@ -33,7 +33,9 @@ the manual and run incoming checks before submission.
 - Confirm no errors, warnings or unexplained notes.
 - Review `R CMD check --as-cran` results and Winbuilder:
   https://win-builder.r-project.org/
-- Check all URLs, including any journal guide inaccessible during development.
+- Check all URLs, including the current Nature figure guide.
+- Verify final artwork uses the installed Arial font; no fonts are bundled.
+  Package checks exercise a portable preview and Cairo export when available.
 - Ensure the tarball contains only the package, help, small swatches and tests,
   not the website or its generated assets. No CRAN badge or DOI before acceptance.
 - Upload the source tarball via https://cran.r-project.org/submit.html
