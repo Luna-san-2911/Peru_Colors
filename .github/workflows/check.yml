@@ -19,13 +19,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libcairo2-dev fonts-liberation
       - run: Rscript scripts/install.R
       - run: Rscript scripts/accessibility_report.R
-      - run: Rscript scripts/generate_gallery.R --demo
-      - run: Rscript tests/smoke.R
-      - run: Rscript scripts/candidate_swatches.R --check
-      - run: Rscript scripts/readme_preview.R --check
-      - run: Rscript scripts/generate_gallery.R --preview
-      - run: Rscript tests/curation.R
-      - run: Rscript scripts/export_app.R --preview
+      - run: Rscript scripts/swatches.R --check
+      - run: Rscript scripts/generate_gallery.R
+      - run: Rscript tests/website/gallery.R
+      - run: Rscript scripts/export_app.R
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -44,16 +41,14 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null
-          PERU_CATALOG=preview PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/browser.mjs
+          PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/website/browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: demo-figures-and-validation
+          name: gallery-and-validation
           path: |
-            build/demo
-            build/preview
+            build/gallery
             build/accessibility-*.csv
-            build/session-info.txt
             build/installed-versions.csv
             build/browser-*.png
             build/gallery-*.png

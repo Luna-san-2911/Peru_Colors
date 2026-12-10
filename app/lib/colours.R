@@ -1,7 +1,6 @@
+# Gallery and screening use the package's canonical Lab interpolation.
 gradient_sample <- function(colours,n=101L,interval=c(0,1)) {
-  # Exactly the same CIELAB interpolation as the ggplot2 scale.
-  toupper(scales::pal_gradient_n(colours,space="Lab")(
-    seq(interval[1],interval[2],length.out=n)))
+  peru_gradient(colours,n,interval)
 }
 simulate_vision <- function(colours,mode="normal",severity=1) {
   switch(mode,normal=colours,
@@ -25,7 +24,7 @@ contrast_white <- function(colours) {
 check_structure <- function(p) {
   stopifnot(is.list(p),is.character(p$id),length(p$id)==1,
     grepl("^[a-z0-9][a-z0-9_-]*$",p$id),length(p$name)==1,
-    length(p$type)==1,p$type %in% names(type_names),
+    length(p$type)==1,p$type %in% palette_types,
     is.character(p$colours),all(grepl("^#[[:xdigit:]]{6}$",p$colours)),
     !anyDuplicated(toupper(p$colours)))
   n <- length(p$colours)
@@ -34,7 +33,7 @@ check_structure <- function(p) {
   invisible(p)
 }
 # Conservative project screening heuristics, not a universal certification.
-# Human review is also required before setting approved=TRUE.
+# Retain the same thresholds used for the original candidate catalog.
 assess_palette <- function(p,severities=c(.25,.5,.75,1)) {
   check_structure(p)
   discrete <- p$type %in% c("categorical","binary")
@@ -73,7 +72,7 @@ assess_palette <- function(p,severities=c(.25,.5,.75,1)) {
   result <- do.call(rbind,rows)
   list(pass=all(result$pass),details=result)
 }
-validate_catalog <- function(palettes,require_approval=TRUE) {
+validate_catalog <- function(palettes,require_screening=TRUE) {
   if(!length(palettes)) return(invisible(TRUE))
   ids <- vapply(palettes,function(p)p$id,character(1))
   stopifnot(!anyDuplicated(ids))
@@ -84,27 +83,20 @@ validate_catalog <- function(palettes,require_approval=TRUE) {
       if(!is.character(value)||length(value)!=1L||is.na(value)||!nzchar(trimws(value)))
         stop("Missing palette description field ",field,": ",p$id)
     }
-    if(require_approval && (!isTRUE(p$approved)||!assess_palette(p)$pass))
-      stop("Palette not approved or did not pass screening: ",p$id)
+    if(require_screening && !assess_palette(p)$pass)
+      stop("Palette did not pass screening: ",p$id)
   }
   invisible(TRUE)
 }
+# Copy-ready examples use the installed package API. Keep the stable ID
+# even when the human-readable display name occurs in two categories.
 scale_code <- function(p) {
-  check_structure(p)
-  x <- paste(sprintf('"%s"',p$colours),collapse=", ")
-  if(p$type %in% c("categorical","binary"))
-    sprintf('scale_colour_manual(\n  values = c(%s),\n  aesthetics = c("colour", "fill")\n)',x)
-  else sprintf('scale_colour_gradientn(\n  colours = c(%s),%s\n  aesthetics = c("colour", "fill")\n)',
-    x,if(p$type=="diverging") "\n  rescaler = scales::rescale_mid," else "")
+  paste0('library(perucolors)\n\n',
+    'scale_color_peru("',p$id,'")\n',
+    'scale_fill_peru("',p$id,'")')
 }
 ordered_code <- function(p) {
   if(p$type!="sequential") return(NULL)
-  sprintf('scale_fill_manual(\n  values = c(%s)\n)',paste(sprintf('"%s"',
-    gradient_sample(p$colours,4,c(.18,1))),collapse=", "))
+  sprintf('scale_fill_peru("%s", discrete = TRUE)',p$id)
 }
-format_colours <- function(x) {
-  rgb <- t(grDevices::col2rgb(x))
-  hsl <- farver::decode_colour(x,to="hsl")
-  data.frame(HEX=toupper(x),RGB=sprintf("rgb(%d, %d, %d)",rgb[,1],rgb[,2],rgb[,3]),
-    HSL=sprintf("hsl(%.0f, %.1f%%, %.1f%%)",hsl[,1],hsl[,2],hsl[,3]),check.names=FALSE)
-}
+format_colours <- palette_codes

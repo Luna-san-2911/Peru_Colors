@@ -1,0 +1,12 @@
+^\.github$
+^\.gitignore$
+^\.Rproj\.user$
+^LICENSE\.md$
+^app$
+^scripts$
+^docs$
+^build$
+^cran-comments\.md$
+^\.Rcheck$
+^perucolors_[0-9.]+\.tar\.gz$
+^tests/website$

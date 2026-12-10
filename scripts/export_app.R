@@ -1,9 +1,7 @@
 source("scripts/load.R")
 source("scripts/build.R")
-demo <- "--demo" %in% commandArgs(trailingOnly=TRUE)
-preview <- "--preview" %in% commandArgs(trailingOnly=TRUE)
-stopifnot(!(demo && preview))
-prepare_explorer(demo,preview)
+stopifnot(length(commandArgs(trailingOnly=TRUE))==0L)
+prepare_explorer()
 # Export a single clean release to a commit-specific URL. This scopes the
 # Shinylive service worker to that release and avoids stale app.json and
 # runtime bundles from the previous deployment. Do not delete required

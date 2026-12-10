@@ -1,0 +1,26 @@
+Package: perucolors
+Type: Package
+Title: Peruvian Color Palettes and a Scientific Figure Theme
+Version: 0.1.0
+Authors@R: person("Pablo", "Luna-Rodriguez",
+    email = "lunarodriguezpablo@gmail.com", role = c("aut", "cre", "cph"))
+Description: Provides original color palettes inspired by Peruvian landscapes,
+    biodiversity and cultural heritage for categorical, binary, sequential
+    and diverging data. Palettes are screened for perceptual separation,
+    contrast and gradient behavior under simulated color vision deficiencies.
+    Includes discrete and continuous scales for 'ggplot2', a palette
+    browser with color codes and swatches, and an independent plot theme
+    informed by the figure preparation guidance of 'Nature'.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    ggplot2 (>= 3.5.0),
+    scales (>= 1.3.0),
+    grDevices,
+    graphics,
+    grid
+URL: https://github.com/Luna-san-2911/Peru_Colors,
+    https://luna-san-2911.github.io/Peru_Colors/
+BugReports: https://github.com/Luna-san-2911/Peru_Colors/issues
+NeedsCompilation: no

@@ -1,5 +1,5 @@
-# Deterministic source-only SVG strips for GitHub curation review.
-source("app/lib/palettes.R")
+# Deterministic source-only SVG strips for the package README.
+source("R/palette-data.R",encoding="UTF-8")
 swatch_lines <- function(p) {
   x <- c('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="42" viewBox="0 0 600 42">',
     paste0('  <title>',p$name,'</title>'))
@@ -17,9 +17,9 @@ swatch_lines <- function(p) {
   c(x,"</svg>")
 }
 check <- "--check" %in% commandArgs(trailingOnly=TRUE)
-dir.create("docs/swatches",recursive=TRUE,showWarnings=FALSE)
-for(p in proposed_palettes) {
-  file <- file.path("docs/swatches",paste0(p$id,".svg"))
+dir.create("man/figures",recursive=TRUE,showWarnings=FALSE)
+for(p in peru_catalog) {
+  file <- file.path("man/figures",paste0(p$id,".svg"))
   if(check) stopifnot(file.exists(file),
     identical(readLines(file,warn=FALSE),swatch_lines(p)))
   else writeLines(swatch_lines(p),file,useBytes=TRUE)

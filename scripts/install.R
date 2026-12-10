@@ -8,8 +8,8 @@ if(!nzchar(mirror)) {
     "https://packagemanager.posit.co/cran/2026-12-06"
 }
 options(repos=c(CRAN=mirror))
-packages <- c("shiny","ggplot2","patchwork","colorspace","farver","scales",
-              "svglite","ggrastr","ragg","shinylive","RColorBrewer","viridisLite","httpuv")
+packages <- c("shiny","ggplot2","colorspace","farver","scales",
+              "svglite","ggrastr","ragg","shinylive")
 missing <- setdiff(packages,rownames(installed.packages()))
 if(length(missing)) install.packages(missing)
 stopifnot(all(packages %in% rownames(installed.packages())))
