@@ -100,7 +100,18 @@ render_test <- function(device, plot) {
   stopifnot(file.info(path)$size>0)
 }
 render_test(grDevices::pdf,p+theme_nature(base_family="sans")+labs(tag="a"))
-if (isTRUE(capabilities("cairo"))) {
+# capabilities("cairo") reports build support, but the shared libraries
+# may be missing at runtime (e.g. macOS without XQuartz). Probe the
+# runtime version before testing the optional device. Only suppress
+# warnings from the availability probe, not from actual rendering.
+cairo_version <- if (isTRUE(capabilities("cairo"))) {
+  suppressWarnings(grDevices::grSoftVersion()[["cairo"]])
+} else {
+  ""
+}
+if (isTRUE(nzchar(cairo_version, keepNA = TRUE))) {
   render_test(grDevices::cairo_pdf,p+theme_nature(base_family="sans")+labs(tag="a"))
+} else {
+  message("Skipping optional Cairo PDF test: runtime library unavailable.")
 }
 stopifnot(nzchar(system.file("examples","publication-figures.R",package="perucolors")))
