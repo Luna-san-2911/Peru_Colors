@@ -3,7 +3,7 @@ Type: Package
 Title: Peruvian Color Palettes and a Scientific Figure Theme
 Version: 0.1.0
 Authors@R: person("Pablo", "Luna-Rodriguez",
-    email = "lunarodriguezpablo@gmail.com", role = c("aut", "cre", "cph"))
+    email = "plunarodriguez@ufl.edu", role = c("aut", "cre", "cph"))
 Description: Provides original color palettes inspired by Peruvian landscapes,
     biodiversity and cultural heritage for categorical, binary, sequential
     and diverging data. Palettes are screened for perceptual separation,
