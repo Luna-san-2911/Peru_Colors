@@ -10,3 +10,4 @@
 ^\.Rcheck$
 ^perucolors_[0-9.]+\.tar\.gz$
 ^tests/website$
+^Rplots\.pdf$

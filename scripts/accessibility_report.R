@@ -22,3 +22,15 @@ summary <- do.call(rbind,lapply(pals,function(p) {
 write.csv(summary,"build/accessibility-summary.csv",row.names=FALSE)
 print(summary,row.names=FALSE)
 stopifnot(all(summary$pass[summary$status=="released"]))
+
+# Intermediate severities can be more limiting than the four catalog checks.
+discrete <- Filter(function(p) p$type %in% c("categorical", "binary"), peru_catalog)
+sweep_results <- do.call(rbind, lapply(discrete, function(p) {
+  cases <- assess_palette(p, severities = seq_len(100) / 100)$details
+  data.frame(id = p$id, cases)
+}))
+write.csv(sweep_results, "build/accessibility-discrete.csv", row.names = FALSE)
+if (any(!sweep_results$pass)) {
+  print(subset(sweep_results, !pass), row.names = FALSE)
+  stop("Discrete palettes failed the full severity sweep.")
+}

@@ -14,8 +14,8 @@ stat_plots <- function(colours) {
   n <- length(colours); g <- groups(n); d <- group_data(n)
   pca <- pbase(d$points,aes(x,y,colour=group),"Scatterplot",
     sprintf("PC1 (%.1f%%)",d$pca_variance[1]),sprintf("PC2 (%.1f%%)",d$pca_variance[2]))+
-    geom_point(size=.7,alpha=.9)+manual(colours,g)+
-    guides(colour=guide_legend(nrow=1,override.aes=list(size=1.5,alpha=1)))+
+    geom_point(size=.7)+manual(colours,g)+
+    guides(colour=guide_legend(nrow=ceiling(n/5),override.aes=list(size=1.5)))+
     theme(legend.position="bottom",legend.title=element_blank())
   pd <- position_dodge(width=.85)
   bar <- pbase(d$bars,aes(treatment,mean,fill=group),"Grouped barplot","Treatment","Response")+

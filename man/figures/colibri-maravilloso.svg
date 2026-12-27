@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="42" viewBox="0 0 600 42">
+  <title>Colibrí Maravilloso</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.0000%" stop-color="#593770"/>
+      <stop offset="50.0000%" stop-color="#F7F7F7"/>
+      <stop offset="100.0000%" stop-color="#12502A"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="600" height="42" fill="url(#g)"/>
+</svg>

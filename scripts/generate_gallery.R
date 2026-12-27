@@ -1,5 +1,7 @@
 source("scripts/load.R")
 source("scripts/build.R")
+# Measure text with the same font resolver used for the exported SVG.
+options(device = function(...) svglite::svgstring(...))
 stopifnot(length(commandArgs(trailingOnly=TRUE))==0L)
 validate_catalog(peru_catalog)
 catalog <- peru_catalog

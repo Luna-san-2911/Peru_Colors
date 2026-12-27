@@ -2,8 +2,8 @@ source("scripts/load.R")
 source("scripts/build.R")
 validate_catalog(peru_catalog)
 validate_catalog(pending_palettes,require_screening=FALSE)
-stopifnot(length(peru_catalog)==14L,length(pending_palettes)==3L,
-  sum(vapply(peru_catalog,function(p)assess_palette(p)$pass,logical(1)))==14L)
+stopifnot(length(peru_catalog)==44L,length(pending_palettes)==3L,
+  sum(vapply(peru_catalog,function(p)assess_palette(p)$pass,logical(1)))==44L)
 counts <- c(categorical=11L,sequential=4L,diverging=5L,binary=5L)
 expected_titles <- list(
   categorical=c("Scatterplot","Grouped barplot","Density plot","Line plot","Boxplot",
@@ -40,7 +40,7 @@ for(p in peru_catalog) {
 d <- group_data(4)
 stopifnot(identical(d,group_data(4)),length(unique(d$lines$value[d$lines$time==5]))==1)
 m <- read_manifest()
-stopifnot(length(m$palettes)==14L)
+stopifnot(length(m$palettes)==44L)
 stage <- prepare_explorer()
 stopifnot(file.exists(file.path(stage,"catalog.R")))
 old <- setwd(stage)

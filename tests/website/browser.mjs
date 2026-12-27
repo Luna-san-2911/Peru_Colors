@@ -81,16 +81,41 @@ try {
     ["categorical","arte-chicha",5],
     ["categorical","polleras",5],
     ["categorical","shipibo-konibo",5],
+    ["categorical","achiote",3],
+    ["categorical","puya-raimondii",4],
+    ["categorical","tumbo",5],
+    ["categorical","tarwi",6],
+    ["categorical","ukumari",3],
+    ["categorical","pinguino-de-humboldt",4],
+    ["categorical","rana-fantastica",5],
+    ["categorical","tucan-de-garganta-blanca",7],
+    ["categorical","aguaje-de-loreto",6],
+    ["categorical","mar-de-paracas",7],
+    ["categorical","quinua-de-ayacucho",8],
+    ["categorical","mariposas-de-manu",9],
+    ["categorical","mascaras-de-paucartambo",10],
+    ["categorical","atardecer-en-huacachina",11],
+    ["categorical","fiesta-de-la-candelaria",12],
+    ["categorical","andenes-de-moray",13],
     ["sequential","chinancocha",null],
     ["sequential","orconcocha",null],
+    ["sequential","camu-camu",null],
+    ["sequential","lucuma",null],
+    ["sequential","queuna",null],
     ["sequential","papa-morada",null],
+    ["diverging","guacamayo-escarlata",null],
+    ["diverging","colibri-maravilloso",null],
+    ["diverging","zorro-de-sechura",null],
     ["diverging","vinicunca-divergente",null],
     ["binary","gallito-de-las-rocas",null],
     ["binary","cantuta",null],
+    ["binary","pava-aliblanca",null],
+    ["binary","amancaes",null],
+    ["binary","guacamayo-azul",null],
     ["binary","playa-roja",null]
   ];
-  assert.equal(released.length,14);
-  assert.match(await app.locator("#catalog_notice").innerText(),/14 palettes/);
+  assert.equal(released.length,39);
+  assert.match(await app.locator("#catalog_notice").innerText(),/39 palettes/);
   for(const [type,id,count] of released) {
     await verify(type,id,count);
     if(id==="polleras")
@@ -99,7 +124,7 @@ try {
       await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
   }
   await verify("categorical","mantos-paracas",3);
-  console.log("All 14 package palettes verified in Chromium.");
+  console.log("All 39 package palettes verified in Chromium.");
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"build/browser-mobile.png",fullPage:true});
 } catch(error) {
