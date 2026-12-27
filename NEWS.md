@@ -7,4 +7,10 @@
 * Keeps the interactive gallery on GitHub Pages; website dependencies and
   generated assets are excluded from the source package.
 * Three design candidates remain unreleased until their accessibility screening
-  is resolved. Arte Chicha and Polleras use revised violet and blue swatches.
+  is resolved. Updates swatches across several existing palettes (including
+  revising `arte-chicha` from 5 to 3 colors, reordering/tuning
+  `textil-de-chinchero`, `vinicunca-estratos`, `polleras`, `shipibo-konibo`,
+  `chinancocha`, and `vinicunca-divergente`) and adds five categorical palettes
+  (`retablo-ayacuchano-8`, `mascara-saqra`, `retablo-floral`,
+  `pedreria-de-la-diablada`, and `collpa-de-tambopata`) covering every group
+  count from 3 to 13.

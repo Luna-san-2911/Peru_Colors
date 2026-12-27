@@ -78,25 +78,30 @@ try {
     ["categorical","textil-de-chinchero",4],
     ["categorical","vinicunca-estratos",4],
     ["categorical","retablo-ayacuchano",4],
-    ["categorical","arte-chicha",5],
+    ["categorical","arte-chicha",3],
     ["categorical","polleras",5],
     ["categorical","shipibo-konibo",5],
     ["categorical","achiote",3],
-    ["categorical","puya-raimondii",4],
-    ["categorical","tumbo",5],
+    ["categorical","puya-raimondii",3],
+    ["categorical","tumbo",4],
     ["categorical","tarwi",6],
     ["categorical","ukumari",3],
     ["categorical","pinguino-de-humboldt",4],
-    ["categorical","rana-fantastica",5],
-    ["categorical","tucan-de-garganta-blanca",7],
-    ["categorical","aguaje-de-loreto",6],
-    ["categorical","mar-de-paracas",7],
-    ["categorical","quinua-de-ayacucho",8],
-    ["categorical","mariposas-de-manu",9],
-    ["categorical","mascaras-de-paucartambo",10],
-    ["categorical","atardecer-en-huacachina",11],
-    ["categorical","fiesta-de-la-candelaria",12],
-    ["categorical","andenes-de-moray",13],
+    ["categorical","rana-fantastica",4],
+    ["categorical","tucan-de-garganta-blanca",6],
+    ["categorical","aguaje-de-loreto",5],
+    ["categorical","mar-de-paracas",6],
+    ["categorical","quinua-de-ayacucho",4],
+    ["categorical","mariposas-de-manu",3],
+    ["categorical","mascaras-de-paucartambo",5],
+    ["categorical","atardecer-en-huacachina",7],
+    ["categorical","fiesta-de-la-candelaria",9],
+    ["categorical","andenes-de-moray",3],
+    ["categorical","retablo-ayacuchano-8",8],
+    ["categorical","mascara-saqra",10],
+    ["categorical","retablo-floral",11],
+    ["categorical","pedreria-de-la-diablada",12],
+    ["categorical","collpa-de-tambopata",13],
     ["sequential","chinancocha",null],
     ["sequential","orconcocha",null],
     ["sequential","camu-camu",null],
@@ -114,8 +119,8 @@ try {
     ["binary","guacamayo-azul",null],
     ["binary","playa-roja",null]
   ];
-  assert.equal(released.length,39);
-  assert.match(await app.locator("#catalog_notice").innerText(),/39 palettes/);
+  assert.equal(released.length,44);
+  assert.match(await app.locator("#catalog_notice").innerText(),/44 palettes/);
   for(const [type,id,count] of released) {
     await verify(type,id,count);
     if(id==="polleras")
@@ -124,7 +129,7 @@ try {
       await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
   }
   await verify("categorical","mantos-paracas",3);
-  console.log("All 39 package palettes verified in Chromium.");
+  console.log("All 44 package palettes verified in Chromium.");
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"build/browser-mobile.png",fullPage:true});
 } catch(error) {

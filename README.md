@@ -48,29 +48,34 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 
 | Palette | Colors | Palette ID |
 |:--|:--|:--|
-| **Mantos Paracas** | ![Mantos Paracas](man/figures/mantos-paracas.svg) | `mantos-paracas` |
-| **Textil de Chinchero** | ![Textil de Chinchero](man/figures/textil-de-chinchero.svg) | `textil-de-chinchero` |
-| **Vinicunca** | ![Vinicunca](man/figures/vinicunca-estratos.svg) | `vinicunca-estratos` |
-| **Retablo Ayacuchano** | ![Retablo Ayacuchano](man/figures/retablo-ayacuchano.svg) | `retablo-ayacuchano` |
-| **Arte Chicha** | ![Arte Chicha](man/figures/arte-chicha.svg) | `arte-chicha` |
-| **Polleras** | ![Polleras](man/figures/polleras.svg) | `polleras` |
-| **Shipibo-Konibo** | ![Shipibo-Konibo](man/figures/shipibo-konibo.svg) | `shipibo-konibo` |
+| **Mantos Paracas** (3) | ![Mantos Paracas](man/figures/mantos-paracas.svg) | `mantos-paracas` |
+| **Textil de Chinchero** (4) | ![Textil de Chinchero](man/figures/textil-de-chinchero.svg) | `textil-de-chinchero` |
+| **Vinicunca** (4) | ![Vinicunca](man/figures/vinicunca-estratos.svg) | `vinicunca-estratos` |
+| **Retablo Ayacuchano** (4) | ![Retablo Ayacuchano](man/figures/retablo-ayacuchano.svg) | `retablo-ayacuchano` |
+| **Arte Chicha** (3) | ![Arte Chicha](man/figures/arte-chicha.svg) | `arte-chicha` |
+| **Polleras** (5) | ![Polleras](man/figures/polleras.svg) | `polleras` |
+| **Shipibo-Konibo** (5) | ![Shipibo-Konibo](man/figures/shipibo-konibo.svg) | `shipibo-konibo` |
 | **Achiote** (3) | ![Achiote](man/figures/achiote.svg) | `achiote` |
-| **Puya Raimondii** (4) | ![Puya Raimondii](man/figures/puya-raimondii.svg) | `puya-raimondii` |
-| **Tumbo** (5) | ![Tumbo](man/figures/tumbo.svg) | `tumbo` |
+| **Puya Raimondii** (3) | ![Puya Raimondii](man/figures/puya-raimondii.svg) | `puya-raimondii` |
+| **Tumbo** (4) | ![Tumbo](man/figures/tumbo.svg) | `tumbo` |
 | **Tarwi** (6) | ![Tarwi](man/figures/tarwi.svg) | `tarwi` |
 | **Ukumari** (3) | ![Ukumari](man/figures/ukumari.svg) | `ukumari` |
 | **Pingüino de Humboldt** (4) | ![Pingüino de Humboldt](man/figures/pinguino-de-humboldt.svg) | `pinguino-de-humboldt` |
-| **Rana Fantástica** (5) | ![Rana Fantástica](man/figures/rana-fantastica.svg) | `rana-fantastica` |
-| **Tucán de Garganta Blanca** (7) | ![Tucán de Garganta Blanca](man/figures/tucan-de-garganta-blanca.svg) | `tucan-de-garganta-blanca` |
-| **Aguaje de Loreto** (6) | ![Aguaje de Loreto](man/figures/aguaje-de-loreto.svg) | `aguaje-de-loreto` |
-| **Mar de Paracas** (7) | ![Mar de Paracas](man/figures/mar-de-paracas.svg) | `mar-de-paracas` |
-| **Quinua de Ayacucho** (8) | ![Quinua de Ayacucho](man/figures/quinua-de-ayacucho.svg) | `quinua-de-ayacucho` |
-| **Mariposas de Manu** (9) | ![Mariposas de Manu](man/figures/mariposas-de-manu.svg) | `mariposas-de-manu` |
-| **Máscaras de Paucartambo** (10) | ![Máscaras de Paucartambo](man/figures/mascaras-de-paucartambo.svg) | `mascaras-de-paucartambo` |
-| **Atardecer en Huacachina** (11) | ![Atardecer en Huacachina](man/figures/atardecer-en-huacachina.svg) | `atardecer-en-huacachina` |
-| **Fiesta de la Candelaria** (12) | ![Fiesta de la Candelaria](man/figures/fiesta-de-la-candelaria.svg) | `fiesta-de-la-candelaria` |
-| **Andenes de Moray** (13) | ![Andenes de Moray](man/figures/andenes-de-moray.svg) | `andenes-de-moray` |
+| **Rana Fantástica** (4) | ![Rana Fantástica](man/figures/rana-fantastica.svg) | `rana-fantastica` |
+| **Tucán de Garganta Blanca** (6) | ![Tucán de Garganta Blanca](man/figures/tucan-de-garganta-blanca.svg) | `tucan-de-garganta-blanca` |
+| **Aguaje de Loreto** (5) | ![Aguaje de Loreto](man/figures/aguaje-de-loreto.svg) | `aguaje-de-loreto` |
+| **Mar de Paracas** (6) | ![Mar de Paracas](man/figures/mar-de-paracas.svg) | `mar-de-paracas` |
+| **Quinua de Apurímac** (4) | ![Quinua de Apurímac](man/figures/quinua-de-ayacucho.svg) | `quinua-de-ayacucho` |
+| **Mariposas de Manu** (3) | ![Mariposas de Manu](man/figures/mariposas-de-manu.svg) | `mariposas-de-manu` |
+| **Máscaras de Paucartambo** (5) | ![Máscaras de Paucartambo](man/figures/mascaras-de-paucartambo.svg) | `mascaras-de-paucartambo` |
+| **Atardecer en Huacachina** (7) | ![Atardecer en Huacachina](man/figures/atardecer-en-huacachina.svg) | `atardecer-en-huacachina` |
+| **Fiesta de la Candelaria** (9) | ![Fiesta de la Candelaria](man/figures/fiesta-de-la-candelaria.svg) | `fiesta-de-la-candelaria` |
+| **Andenes de Moray** (3) | ![Andenes de Moray](man/figures/andenes-de-moray.svg) | `andenes-de-moray` |
+| **Retablo Ayacuchano Festivo** (8) | ![Retablo Ayacuchano Festivo](man/figures/retablo-ayacuchano-8.svg) | `retablo-ayacuchano-8` |
+| **Máscara Saqra** (10) | ![Máscara Saqra](man/figures/mascara-saqra.svg) | `mascara-saqra` |
+| **Retablo Floral** (11) | ![Retablo Floral](man/figures/retablo-floral.svg) | `retablo-floral` |
+| **Pedrería de la Diablada** (12) | ![Pedrería de la Diablada](man/figures/pedreria-de-la-diablada.svg) | `pedreria-de-la-diablada` |
+| **Collpa de Tambopata** (13) | ![Collpa de Tambopata](man/figures/collpa-de-tambopata.svg) | `collpa-de-tambopata` |
 
 ### Sequential
 
