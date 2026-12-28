@@ -4,18 +4,21 @@ import assert from "node:assert/strict";
 const url = process.env.PERU_BROWSER_URL || "http://127.0.0.1:8765/";
 const browser = await chromium.launch({headless: true});
 let page;
+const errors = [];
 try {
   const context = await browser.newContext({viewport:{width:1280,height:1000}});
   page = await context.newPage();
-  page.on("pageerror",error => console.error("Browser error:", error.message));
+  page.on("pageerror",error => { console.error("Browser error:", error.message); errors.push("pageerror: " + error.message); });
   page.on("console",message => {
-    if(["error","warning"].includes(message.type()))
-      console.error("Browser",message.type()+":",message.text());
+    if(message.type()==="error") { console.error("Browser error:",message.text()); errors.push("console: " + message.text()); }
+    else if(message.type()==="warning") console.error("Browser warning:",message.text());
   });
-  page.on("requestfailed",request =>
-    console.error("Request failed:",request.url(),request.failure()?.errorText));
+  page.on("requestfailed",request => {
+    console.error("Request failed:",request.url(),request.failure()?.errorText);
+    errors.push("requestfailed: " + request.url());
+  });
   page.on("response",response => {
-    if(response.status()>=400) console.error("HTTP",response.status(),response.url());
+    if(response.status()>=400) { console.error("HTTP",response.status(),response.url()); errors.push("http " + response.status() + ": " + response.url()); }
   });
 
   await page.goto(url,{waitUntil:"domcontentloaded"});
@@ -23,7 +26,7 @@ try {
   // FrameLocator follows the iframe across the service-worker startup reload.
   const app = page.frameLocator("#root iframe.app-frame");
   await app.locator("#type").waitFor({state:"visible",timeout:180000});
-  const revision=(process.env.GITHUB_SHA||"local").slice(0,12);
+  const revision=(process.env.PERU_EXPECTED_REVISION||process.env.GITHUB_SHA||"local").slice(0,12);
   assert.ok(new URL(page.url()).pathname.endsWith("/v-"+revision+"/"),
     "Root must open the current versioned release");
   assert.equal((await app.locator("#site_revision").innerText()).trim(),revision,
@@ -129,6 +132,16 @@ try {
       await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
   }
   await verify("categorical","mantos-paracas",3);
+  // Smoke-check copy button (including rapid double-click) and download link.
+  const copyBtn = app.locator('[data-copy-target="r_code"]');
+  const origLabel = (await copyBtn.innerText()).trim();
+  await copyBtn.click();
+  await copyBtn.click();
+  await page.waitForTimeout(1800);
+  assert.equal((await copyBtn.innerText()).trim(), origLabel, "Copy button label must reset after double-click");
+  const dlHref = await app.locator(".download-link").getAttribute("href");
+  assert.ok(dlHref && dlHref.endsWith("figures/categorical/mantos-paracas.svg"), "Download link must resolve to SVG");
+  assert.equal(errors.length, 0, "Unexpected browser/network errors: " + errors.join(" | "));
   console.log("All 44 package palettes verified in Chromium.");
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"build/browser-mobile.png",fullPage:true});
