@@ -42,20 +42,23 @@ read_manifest <- function() {
   }
   m
 }
-prepare_explorer <- function() {
+prepare_explorer <- function(include_figures=TRUE) {
   m <- read_manifest()
   stage <- "build/explorer"; unlink(stage,recursive=TRUE,force=TRUE)
-  dir.create(file.path(stage,"www","figures"),recursive=TRUE,showWarnings=FALSE)
+  dir.create(file.path(stage,"www"),recursive=TRUE,showWarnings=FALSE)
   stopifnot(file.copy("app/app.R",stage))
   stopifnot(all(file.copy(list.files("app/www",full.names=TRUE),
     file.path(stage,"www"),recursive=TRUE)))
-  for(p in m$palettes) {
-    for(path in figure_paths(p)) {
-      target <- file.path(stage,"www","figures",path)
-      dir.create(dirname(target),recursive=TRUE,showWarnings=FALSE)
-      source <- file.path(gallery_root,path)
-      stopifnot(file.copy(source,target),identical(unname(tools::md5sum(source)),
-        unname(tools::md5sum(target))))
+  if(isTRUE(include_figures)) {
+    dir.create(file.path(stage,"www","figures"),recursive=TRUE,showWarnings=FALSE)
+    for(p in m$palettes) {
+      for(path in figure_paths(p)) {
+        target <- file.path(stage,"www","figures",path)
+        dir.create(dirname(target),recursive=TRUE,showWarnings=FALSE)
+        source <- file.path(gallery_root,path)
+        stopifnot(file.copy(source,target),identical(unname(tools::md5sum(source)),
+          unname(tools::md5sum(target))))
+      }
     }
   }
   writeLines(c("type_names <-",capture.output(dput(type_names)),

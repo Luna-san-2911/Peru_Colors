@@ -48,13 +48,34 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 
 | Palette | Colors | Palette ID |
 |:--|:--|:--|
-| **Mantos Paracas** | ![Mantos Paracas](man/figures/mantos-paracas.svg) | `mantos-paracas` |
-| **Textil de Chinchero** | ![Textil de Chinchero](man/figures/textil-de-chinchero.svg) | `textil-de-chinchero` |
-| **Vinicunca** | ![Vinicunca](man/figures/vinicunca-estratos.svg) | `vinicunca-estratos` |
-| **Retablo Ayacuchano** | ![Retablo Ayacuchano](man/figures/retablo-ayacuchano.svg) | `retablo-ayacuchano` |
-| **Arte Chicha** | ![Arte Chicha](man/figures/arte-chicha.svg) | `arte-chicha` |
-| **Polleras** | ![Polleras](man/figures/polleras.svg) | `polleras` |
-| **Shipibo-Konibo** | ![Shipibo-Konibo](man/figures/shipibo-konibo.svg) | `shipibo-konibo` |
+| **Mantos Paracas** (3) | ![Mantos Paracas](man/figures/mantos-paracas.svg) | `mantos-paracas` |
+| **Textil de Chinchero** (4) | ![Textil de Chinchero](man/figures/textil-de-chinchero.svg) | `textil-de-chinchero` |
+| **Vinicunca** (4) | ![Vinicunca](man/figures/vinicunca-estratos.svg) | `vinicunca-estratos` |
+| **Retablo Ayacuchano** (4) | ![Retablo Ayacuchano](man/figures/retablo-ayacuchano.svg) | `retablo-ayacuchano` |
+| **Arte Chicha** (3) | ![Arte Chicha](man/figures/arte-chicha.svg) | `arte-chicha` |
+| **Polleras** (5) | ![Polleras](man/figures/polleras.svg) | `polleras` |
+| **Shipibo-Konibo** (5) | ![Shipibo-Konibo](man/figures/shipibo-konibo.svg) | `shipibo-konibo` |
+| **Achiote** (3) | ![Achiote](man/figures/achiote.svg) | `achiote` |
+| **Puya Raimondii** (3) | ![Puya Raimondii](man/figures/puya-raimondii.svg) | `puya-raimondii` |
+| **Tumbo** (4) | ![Tumbo](man/figures/tumbo.svg) | `tumbo` |
+| **Tarwi** (6) | ![Tarwi](man/figures/tarwi.svg) | `tarwi` |
+| **Ukumari** (3) | ![Ukumari](man/figures/ukumari.svg) | `ukumari` |
+| **Pingüino de Humboldt** (4) | ![Pingüino de Humboldt](man/figures/pinguino-de-humboldt.svg) | `pinguino-de-humboldt` |
+| **Rana Fantástica** (4) | ![Rana Fantástica](man/figures/rana-fantastica.svg) | `rana-fantastica` |
+| **Tucán de Garganta Blanca** (6) | ![Tucán de Garganta Blanca](man/figures/tucan-de-garganta-blanca.svg) | `tucan-de-garganta-blanca` |
+| **Aguaje de Loreto** (5) | ![Aguaje de Loreto](man/figures/aguaje-de-loreto.svg) | `aguaje-de-loreto` |
+| **Mar de Paracas** (6) | ![Mar de Paracas](man/figures/mar-de-paracas.svg) | `mar-de-paracas` |
+| **Quinua de Apurímac** (4) | ![Quinua de Apurímac](man/figures/quinua-de-ayacucho.svg) | `quinua-de-ayacucho` |
+| **Mariposas de Manu** (3) | ![Mariposas de Manu](man/figures/mariposas-de-manu.svg) | `mariposas-de-manu` |
+| **Máscaras de Paucartambo** (5) | ![Máscaras de Paucartambo](man/figures/mascaras-de-paucartambo.svg) | `mascaras-de-paucartambo` |
+| **Atardecer en Huacachina** (7) | ![Atardecer en Huacachina](man/figures/atardecer-en-huacachina.svg) | `atardecer-en-huacachina` |
+| **Fiesta de la Candelaria** (9) | ![Fiesta de la Candelaria](man/figures/fiesta-de-la-candelaria.svg) | `fiesta-de-la-candelaria` |
+| **Andenes de Moray** (3) | ![Andenes de Moray](man/figures/andenes-de-moray.svg) | `andenes-de-moray` |
+| **Retablo Ayacuchano Festivo** (8) | ![Retablo Ayacuchano Festivo](man/figures/retablo-ayacuchano-8.svg) | `retablo-ayacuchano-8` |
+| **Máscara Saqra** (10) | ![Máscara Saqra](man/figures/mascara-saqra.svg) | `mascara-saqra` |
+| **Retablo Floral** (11) | ![Retablo Floral](man/figures/retablo-floral.svg) | `retablo-floral` |
+| **Pedrería de la Diablada** (12) | ![Pedrería de la Diablada](man/figures/pedreria-de-la-diablada.svg) | `pedreria-de-la-diablada` |
+| **Collpa de Tambopata** (13) | ![Collpa de Tambopata](man/figures/collpa-de-tambopata.svg) | `collpa-de-tambopata` |
 
 ### Sequential
 
@@ -62,12 +83,18 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 |:--|:--|:--|
 | **Chinancocha** | ![Chinancocha](man/figures/chinancocha.svg) | `chinancocha` |
 | **Orconcocha** | ![Orconcocha](man/figures/orconcocha.svg) | `orconcocha` |
+| **Camu Camu** | ![Camu Camu](man/figures/camu-camu.svg) | `camu-camu` |
+| **Lúcuma** | ![Lúcuma](man/figures/lucuma.svg) | `lucuma` |
+| **Queuña** | ![Queuña](man/figures/queuna.svg) | `queuna` |
 | **Papa Morada** | ![Papa Morada](man/figures/papa-morada.svg) | `papa-morada` |
 
 ### Diverging
 
 | Palette | Colors | Palette ID |
 |:--|:--|:--|
+| **Guacamayo Escarlata** | ![Guacamayo Escarlata](man/figures/guacamayo-escarlata.svg) | `guacamayo-escarlata` |
+| **Colibrí Maravilloso** | ![Colibrí Maravilloso](man/figures/colibri-maravilloso.svg) | `colibri-maravilloso` |
+| **Zorro de Sechura** | ![Zorro de Sechura](man/figures/zorro-de-sechura.svg) | `zorro-de-sechura` |
 | **Vinicunca** | ![Vinicunca](man/figures/vinicunca-divergente.svg) | `vinicunca-divergente` |
 
 ### Binary
@@ -76,15 +103,43 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 |:--|:--|:--|
 | **Gallito de las Rocas** | ![Gallito de las Rocas](man/figures/gallito-de-las-rocas.svg) | `gallito-de-las-rocas` |
 | **Cantuta** | ![Cantuta](man/figures/cantuta.svg) | `cantuta` |
+| **Pava Aliblanca** | ![Pava Aliblanca](man/figures/pava-aliblanca.svg) | `pava-aliblanca` |
+| **Flor de Amancaes** | ![Flor de Amancaes](man/figures/amancaes.svg) | `amancaes` |
+| **Guacamayo Azul y Amarillo** | ![Guacamayo Azul y Amarillo](man/figures/guacamayo-azul.svg) | `guacamayo-azul` |
 | **Playa Roja** | ![Playa Roja](man/figures/playa-roja.svg) | `playa-roja` |
 
-Palettes retain their original curated HEX values. The 14 available palettes
+The 44 palettes are artistic interpretations of Peruvian subjects. All 44
 pass a project-defined numerical screen covering normal vision and three
 simulated color vision deficiencies at four severities. This is **not** a
 universal accessibility guarantee. Background, transparency, mark size and
 adjacency affect readability; consider redundant shapes or labels in the final
 figure. Three additional designs are retained in the repository for refinement,
 but are not part of the installed catalog.
+
+For 6 to 13 groups, choose the design for your group count. For example,
+`scale_color_peru("collpa-de-tambopata")` supports 13 groups. Use opaque marks
+on white and add direct labels or shapes for dense figures. The discrete
+screen requires a minimum pairwise CIEDE2000 distance of 15 and at least
+3:1 contrast against white. These are project thresholds.
+
+Use sequential gradients for ordered values and diverging gradients for
+deviations around a meaningful reference. Outline pale fills on white.
+
+```r
+scale_color_peru("amancaes")
+scale_fill_peru("lucuma")
+scale_fill_peru("colibri-maravilloso", midpoint = 0)
+```
+
+### Native species
+
+The plant designs draw on [achiote](https://powo.science.kew.org/taxon/33335-2),
+[Puya raimondii](https://powo.science.kew.org/taxon/214666-2),
+[tumbo](https://powo.science.kew.org/taxon/675547-1) and
+[tarwi](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A504808-1).
+Animal designs feature the Andean bear, Humboldt penguin,
+[Ranitomeya fantastica](https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Dendrobatoidea/Dendrobatidae/Dendrobatinae/Ranitomeya/Ranitomeya-fantastica)
+and white-throated toucan. Colors combine the species and their surroundings.
 
 ### Using the scales
 

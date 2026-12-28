@@ -10,7 +10,7 @@ do not represent pending checks as passed.
   the owner agrees to MIT licensing and has rights to distribute all material.
 - Verify the package name is unused, case-insensitively, in active and archived
   CRAN packages and current Bioconductor packages. See the package-check job.
-- Only the 14 numerically screened palettes are installed. The three unreleased
+- Only the 44 numerically screened palettes are installed. The three unreleased
   candidates are outside the source package. No images from external sources
   or proprietary font files are bundled.
 

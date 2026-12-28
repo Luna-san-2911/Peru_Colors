@@ -28,6 +28,7 @@ jobs:
       - name: System dependencies
         run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libcairo2-dev fonts-liberation
       - run: Rscript scripts/install.R
+      - run: Rscript scripts/accessibility_report.R
       - run: Rscript scripts/swatches.R --check
       - run: Rscript scripts/generate_gallery.R
       - run: Rscript tests/website/gallery.R
@@ -39,8 +40,27 @@ jobs:
           test "$release" = "v-${GITHUB_SHA:0:12}"
           test -s "build/site/$release/app.json"
           test -s "build/site/$release/index.html"
+          test -d "build/site/$release/figures"
           test ! -e build/site/app.json
           echo "Versioned release: $release"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser verification before deploy
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          mkdir -p build/preview-host
+          ln -s "$(realpath build/site)" build/preview-host/Peru_Colors
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/preview-host > build/http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/Peru_Colors/ >/dev/null
+          PERU_BROWSER_URL=http://127.0.0.1:8765/Peru_Colors/ node tests/website/browser.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/site

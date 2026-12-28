@@ -2,11 +2,12 @@
 library(shiny)
 source("catalog.R",local=TRUE)
 if(!exists("site_revision",inherits=FALSE)) site_revision <- "local"
+if(!exists("asset_prefix",inherits=FALSE)) asset_prefix <- ""
 palette_types <- unique(vapply(catalog,function(p)p$type,character(1)))
 type_choices <- setNames(palette_types,unname(type_names[palette_types]))
 copy_button <- function(id,label="Copy") tags$button(type="button",class="copy-button",
   "data-copy-target"=id,label)
-ui <- fluidPage(
+ui <- fluidPage(lang="en",
   tags$head(tags$link(rel="stylesheet",href="style.css"),tags$script(src="copy.js")),
   tags$main(class="shell",
     tags$header(class="intro",
@@ -32,7 +33,8 @@ ui <- fluidPage(
     tags$section(class="panel",tags$h2("Color codes"),
       uiOutput("colour_table")),
     tags$footer("Peru Colors | Reproducible scientific color previews | Build ",
-      tags$span(id="site_revision",site_revision))))
+      tags$span(id="site_revision",site_revision)),
+    tags$span(id="copy_status",class="sr-only",role="status","aria-live"="polite")))
 server <- function(input,output,session) {
   eligible_type <- reactive({req(input$type);Filter(function(p)p$type==input$type,catalog)})
   output$count_control <- renderUI({
@@ -74,16 +76,16 @@ server <- function(input,output,session) {
   })
   output$swatches <- renderUI({
     p <- selected()
-    tags$img(class="palette-strip",src=p$swatch_path,alt=paste(p$name,"color swatches"))
+    tags$img(class="palette-strip",src=paste0(asset_prefix,p$swatch_path),alt=paste(p$name,"color swatches"))
   })
   output$gallery <- renderUI({
     p <- selected()
-    tags$img(src=p$figure_path,alt=paste(p$name,"composite gallery of",p$type,"plots"),
+    tags$img(src=paste0(asset_prefix,p$figure_path),alt=paste(p$name,"composite gallery of",p$type,"plots"),
       width="100%",loading="eager")
   })
   output$figure_link <- renderUI({
     p <- selected()
-    tags$a(href=p$figure_path,download=basename(p$figure_path),class="download-link","Download composite SVG")
+    tags$a(href=paste0(asset_prefix,p$figure_path),download=basename(p$figure_path),class="download-link","Download composite SVG")
   })
   output$r_code <- renderText(selected()$r_code)
   output$ordered_ui <- renderUI({

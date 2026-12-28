@@ -10,12 +10,12 @@ expect_error <- function(expr, pattern) {
     grepl(pattern, conditionMessage(e), fixed = TRUE))
 }
 cat <- peru_palettes(quiet = TRUE)
-stopifnot(nrow(cat) == 14L, !anyDuplicated(cat$id),
+stopifnot(nrow(cat) == 44L, !anyDuplicated(cat$id),
   identical(as.integer(table(factor(cat$type,
     levels = c("categorical","sequential","diverging","binary")))),
-    c(7L,3L,1L,3L)),
+    c(28L,6L,4L,6L)),
   !any(c("maiz-morado","amazonia","helena") %in% cat$id))
-stopifnot(nrow(peru_palettes(type = "binary", quiet = TRUE)) == 3L)
+stopifnot(nrow(peru_palettes(type = "binary", quiet = TRUE)) == 6L)
 getcols <- function(name, type = NULL) {
   peru_palettes(name, type = type, preview = FALSE, quiet = TRUE)
 }
@@ -63,14 +63,24 @@ stopifnot(identical(ggplot_build(small)$data[[1]]$colour,cols[2:3]))
 
 z <- data.frame(x=1:3,y=1,value=c(-1,0,4))
 hp <- ggplot(z,aes(x,y,fill=value))+geom_tile()
-built <- ggplot_build(hp+scale_fill_peru("vinicunca-divergente"))
-stopifnot(toupper(built$data[[1]]$fill[2])==getcols("vinicunca-divergente")[4])
-stopifnot(toupper(ggplot_build(hp+scale_fill_peru("vinicunca-divergente",midpoint=-1))$data[[1]]$fill[1])==
-  getcols("vinicunca-divergente")[4])
+for (id in cat$id[cat$type == "diverging"]) {
+  stops <- getcols(id)
+  center <- stops[(length(stops) + 1L) / 2L]
+  default <- ggplot_build(hp + scale_fill_peru(id))$data[[1]]$fill
+  shifted <- ggplot_build(hp + scale_fill_peru(id, midpoint = -1))$data[[1]]$fill
+  stopifnot(toupper(default[2]) == center, toupper(shifted[1]) == center)
+}
 sp <- ggplot(data.frame(x=1:4,y=1,value=factor(1:4)),aes(x,y,fill=value))+geom_tile()
-a <- ggplot_build(sp+scale_fill_peru("chinancocha",discrete=TRUE))$data[[1]]$fill
-b <- ggplot_build(sp+scale_fill_peru("chinancocha",discrete=TRUE,reverse=TRUE))$data[[1]]$fill
-stopifnot(identical(a,rev(b)),length(unique(a))==4L)
+for (id in cat$id[cat$type == "sequential"]) {
+  a <- ggplot_build(sp + scale_fill_peru(id, discrete = TRUE))$data[[1]]$fill
+  b <- ggplot_build(sp + scale_fill_peru(id, discrete = TRUE, reverse = TRUE))$data[[1]]$fill
+  stopifnot(identical(a, rev(b)), length(unique(a)) == 4L)
+}
+for (id in cat$id[cat$type == "binary"]) {
+  pair <- ggplot(d[1:2, ], aes(x, y, colour = group)) + geom_point()
+  mapped <- ggplot_build(pair + scale_color_peru(id))$data[[1]]$colour
+  stopifnot(identical(mapped, getcols(id)))
+}
 too_many <- ggplot(data.frame(x=1:5,y=1,value=factor(1:5)),aes(x,y,fill=value))+geom_tile()
 expect_error(ggplot_build(too_many+scale_fill_peru("chinancocha",discrete=TRUE)), "at most four")
 
@@ -115,3 +125,15 @@ if (isTRUE(nzchar(cairo_version, keepNA = TRUE))) {
   message("Skipping optional Cairo PDF test: runtime library unavailable.")
 }
 stopifnot(nzchar(system.file("examples","publication-figures.R",package="perucolors")))
+
+# Every categorical size must preserve the reviewed color order at full capacity.
+for (n in 3:13) {
+  ids <- cat$id[cat$type == "categorical" & cat$colors == n]
+  stopifnot(length(ids) > 0L)
+  df <- data.frame(x = seq_len(n), group = factor(seq_len(n)))
+  for (id in ids) {
+    plot <- ggplot(df, aes(x, x, colour = group)) + geom_point() + scale_color_peru(id)
+    stopifnot(identical(ggplot_build(plot)$data[[1]]$colour, getcols(id)))
+  }
+}
+stopifnot(identical(getcols("Ping\u00fcino de Humboldt"), getcols("pinguino-de-humboldt")))

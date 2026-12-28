@@ -89,7 +89,9 @@ draw_palette <- function(p) {
                  col = swatches, border = NA)
   positions <- if (gradient) seq(0.05, 0.95, length.out = length(colours))
                else (seq_along(colours) - 0.5) / length(colours)
-  graphics::text(positions, 0.12, labels = colours, cex = 0.65)
+  label_y <- if (!gradient && length(colours) > 7L)
+    rep(c(0.17, 0.06), length.out = length(colours)) else 0.12
+  graphics::text(positions, label_y, labels = colours, cex = 0.65)
   graphics::title(main = p$name, cex.main = 1)
   invisible(NULL)
 }
