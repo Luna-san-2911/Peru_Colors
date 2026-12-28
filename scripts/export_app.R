@@ -27,11 +27,12 @@ for(d in c("categorical","sequential","diverging","binary")) {
   stopifnot(dir.exists(src),file.copy(src,file.path(dest,"figures"),recursive=TRUE,overwrite=TRUE))
 }
 stopifnot(file.info(file.path(dest,"app.json"))$size < 500000L)
-# Keep the public root stable. Use location.replace to avoid Back-button bounce.
+# Keep the public root stable. Use location.replace for JS browsers (with a
+# noscript meta-refresh fallback) to avoid Back-button bounce or double navigation.
 writeLines(c("<!doctype html>",'<html lang="en"><head><meta charset="UTF-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   '<title>Peru Colors</title>',
-  sprintf('<meta http-equiv="refresh" content="0; url=./%s/">',release),
+  sprintf('<noscript><meta http-equiv="refresh" content="0; url=./%s/"></noscript>',release),
   sprintf('<link rel="canonical" href="./%s/">',release),
   sprintf('<script>location.replace("./%s/");</script>',release),
   '</head><body>',

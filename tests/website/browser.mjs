@@ -14,8 +14,12 @@ try {
     else if(message.type()==="warning") console.error("Browser warning:",message.text());
   });
   page.on("requestfailed",request => {
-    console.error("Request failed:",request.url(),request.failure()?.errorText);
-    errors.push("requestfailed: " + request.url());
+    const reason = request.failure()?.errorText || "";
+    console.error("Request failed:",request.url(),reason);
+    // Shinylive triggers a service-worker startup reload that can abort the first fetch.
+    if (reason !== "net::ERR_ABORTED") {
+      errors.push("requestfailed: " + request.url() + " (" + reason + ")");
+    }
   });
   page.on("response",response => {
     if(response.status()>=400) { console.error("HTTP",response.status(),response.url()); errors.push("http " + response.status() + ": " + response.url()); }
