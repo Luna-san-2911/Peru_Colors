@@ -1,8 +1,8 @@
-﻿"use strict";
+"use strict";
 const $ = id => document.getElementById(id);
 const base = new URL(".", document.currentScript.src).href;
 const {palettes,photos} = catalog;
-const types = {categorical:"Categórica",binary:"Binaria",sequential:"Secuencial",diverging:"Divergente"};
+const types = {categorical:"Categorical",binary:"Binary",sequential:"Sequential",diverging:"Diverging"};
 const find = id => palettes.find(p=>p.id===id);
 const featured = ["collpa-de-tambopata","andenes-de-moray","gallito-de-las-rocas","mantos-paracas",
   ...Object.keys(photos).filter(id=>!["collpa-de-tambopata","andenes-de-moray","gallito-de-las-rocas","mantos-paracas"].includes(id))];
@@ -12,23 +12,40 @@ function credit(p){
   const a=photos[p.id];
   if(!a)return "";
   const l=a.license;
-  const license=l==="PD"?"Dominio público":l==="CC0"?"CC0":
+  if(l==="preview")return '<a href="'+a.source+'">Photo source ↗</a>';
+  const license=l==="PD"?"Public domain":l==="CC0"?"CC0":
     '<a href="https://creativecommons.org/licenses/'+l+'/">CC '+l.toUpperCase().replace("/"," ")+'</a>';
-  return '<a href="'+a.source+'">'+a.author+'</a> · '+license+' · Recorte';
+  return '<a href="'+a.source+'">'+a.author+'</a> · '+license+' · Cropped';
 }
 let slide=0;
-function discover(){
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+let generation=0;
+async function discover(){
+  const ticket=++generation;
   const p=find(featured[slide]);
-  $("cover").src=base+p.id+".webp";
+  const incoming=new Image();
+  incoming.src=base+p.id+".webp";
+  try{await incoming.decode();}catch{return;}
+  if(ticket!==generation)return;
+  if($("cover").src && !motion.matches){
+    $("back").src=$("cover").src;
+    $("cover").animate([{opacity:0},{opacity:1}],{duration:750,easing:"ease-in-out"});
+    $("title").animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:550});
+  }
+  $("cover").src=incoming.src;
+  $("meta").textContent=types[p.type]+"  /  "+p.colours.length+" colors";
   $("cover").alt=p.name;
   $("title").textContent=p.name;
-  $("open").href="#estudio/"+p.id;
+  $("open").href="#studio/"+p.id;
   $("strip").innerHTML=bar(p);
   $("credit").innerHTML=credit(p);
 }
+motion.addEventListener("change",()=>{
+  if(motion.matches)for(const id of ["cover","title"])$(id).getAnimations().forEach(a=>a.finish());
+});
 discover();
 setInterval(()=>{
-  if(document.hidden || $("inicio").hidden || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  if(document.hidden || $("home").hidden || motion.matches ||
      $("hero").contains(document.activeElement))return;
   slide=(slide+1)%featured.length;
   discover();
@@ -44,7 +61,7 @@ function filters(p){
   const categorical=t==="categorical";
   $("sizes").hidden=!categorical;
   const sizes=[...new Set(palettes.filter(q=>q.type===t).map(q=>q.colours.length))].sort((a,b)=>a-b);
-  options("size",[...(studio?[]:[["","Todos"]]),...sizes.map(n=>[n,n])],p?.colours.length??$("size").value);
+  options("size",[...(studio?[]:[["","All"]]),...sizes.map(n=>[n,n])],p?.colours.length??$("size").value);
   const matches=palettes.filter(q=>(!t||q.type===t)&&(!categorical||!$("size").value||q.colours.length===+$("size").value));
   if(studio){
     options("choice",matches.map(q=>[q.id,q.name]),p?.id);
@@ -55,7 +72,7 @@ function filters(p){
     const art=photos[q.id]?'<img loading="lazy" alt="" src="'+base+q.id+'.webp">'+bar(q):bar(q,"poster");
     return '<article><button class="card" data-id="'+q.id+'">'+art+'<h3>'+q.name+'</h3>'+
       types[q.type]+' · '+q.colours.length+'</button><div class="source">'+credit(q)+'</div></article>';
-  }).join("")||"No se encontraron paletas.";
+  }).join("")||"No palettes found.";
 }
 // Row heights and panel widths follow make_gallery in app/lib/plots.R.
 const layouts={
@@ -73,11 +90,11 @@ function bounds(type){
 }
 function renderFigure(){
   const p=find($("choice").value);
-  history.replaceState(null,"","#estudio/"+p.id);
+  history.replaceState(null,"","#studio/"+p.id);
   $("colors").innerHTML=bar(p);
   $("download").href=$("figure").src=base+p.figure_path;
-  $("copy").textContent="Copiar código R";
-  options("panel",[["","Figura completa"],...bounds(p.type).map((_,i)=>[i,"Panel "+String.fromCharCode(97+i)])]);
+  $("copy").textContent="Copy R code";
+  options("panel",[["","Full figure"],...bounds(p.type).map((_,i)=>[i,"Panel "+String.fromCharCode(97+i)])]);
   options("other",palettes.filter(q=>q.type===p.type&&q!==p).map(q=>[q.id,q.name]));
   compare();
 }
@@ -101,20 +118,21 @@ function compare(){
 }
 function route(){
   const [view,id]=location.hash.split("/");
-  studio=view==="#estudio";
+  studio=view==="#studio";
+  document.body.classList.toggle("studio",studio);
   const p=studio?(find(id)||palettes[0]):null;
-  for(const key of ["inicio","collection","cards"])$(key).hidden=studio;
+  for(const key of ["home","collection","cards"])$(key).hidden=studio;
   for(const key of ["studio","workspace","choices"])$(key).hidden=!studio;
-  options("type",[...(studio?[]:[["","Todas"]]),...Object.entries(types)],p?.type);
+  options("type",[...(studio?[]:[["","All"]]),...Object.entries(types)],p?.type);
   filters(p);
-  if(view==="#coleccion")$("collection").scrollIntoView();
-  else if(view==="#instalar")$("instalar").scrollIntoView();
+  if(view==="#collection")$("collection").scrollIntoView();
+  else if(view==="#install")$("install").scrollIntoView();
   else scrollTo(0,0);
 }
-$("cards").onclick=e=>{
+$("cards").addEventListener("click",e=>{
   const card=e.target.closest("button");
-  if(card)location.hash="estudio/"+card.dataset.id;
-};
+  if(card)location.hash="studio/"+card.dataset.id;
+});
 $("type").onchange=()=>{
   $("size").replaceChildren();
   filters();
@@ -124,8 +142,8 @@ $("choice").onchange=renderFigure;
 $("panel").onchange=$("other").onchange=compare;
 $("copy").onclick=async()=>{
   const code=find($("choice").value).r_code;
-  try{await navigator.clipboard.writeText(code);$("copy").textContent="Copiado";}
-  catch{prompt("Código R",code);}
+  try{await navigator.clipboard.writeText(code);$("copy").textContent="Copied";}
+  catch{prompt("R code",code);}
 };
 window.onhashchange=route;
 route();
