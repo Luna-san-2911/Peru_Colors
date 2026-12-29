@@ -1,6 +1,6 @@
 <p align="center"><img src="man/figures/peru-mark.svg" width="56" alt="Map of Peru"></p>
 <h1 align="center">Peru Colors</h1>
-<p align="center">44 color palettes for scientific figures in R, inspired by Peru’s landscapes, wildlife and cultural traditions.</p>
+<p align="center">41 color palettes for scientific figures in R, inspired by Peru’s landscapes, wildlife and cultural traditions.</p>
 <p align="center"><a href="https://luna-san-2911.github.io/Peru_Colors/">Explore the collection</a> · <a href="#quick-start">Quick start</a> · <a href="#citation">Cite</a></p>
 
 Use `perucolors` to map groups, gradients and deviations from a midpoint in
@@ -51,8 +51,7 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 | **Mantos Paracas** (3) | ![Mantos Paracas](man/figures/mantos-paracas.svg) | `mantos-paracas` |
 | **Textil de Chinchero** (4) | ![Textil de Chinchero](man/figures/textil-de-chinchero.svg) | `textil-de-chinchero` |
 | **Vinicunca** (4) | ![Vinicunca](man/figures/vinicunca-estratos.svg) | `vinicunca-estratos` |
-| **Retablo Ayacuchano** (4) | ![Retablo Ayacuchano](man/figures/retablo-ayacuchano.svg) | `retablo-ayacuchano` |
-| **Arte Chicha** (3) | ![Arte Chicha](man/figures/arte-chicha.svg) | `arte-chicha` |
+| **Arte Chicha** (8) | ![Arte Chicha](man/figures/arte-chicha.svg) | `arte-chicha` |
 | **Polleras** (5) | ![Polleras](man/figures/polleras.svg) | `polleras` |
 | **Shipibo-Konibo** (5) | ![Shipibo-Konibo](man/figures/shipibo-konibo.svg) | `shipibo-konibo` |
 | **Achiote** (3) | ![Achiote](man/figures/achiote.svg) | `achiote` |
@@ -66,15 +65,13 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 | **Aguaje de Loreto** (5) | ![Aguaje de Loreto](man/figures/aguaje-de-loreto.svg) | `aguaje-de-loreto` |
 | **Mar de Paracas** (6) | ![Mar de Paracas](man/figures/mar-de-paracas.svg) | `mar-de-paracas` |
 | **Quinua de Apurímac** (4) | ![Quinua de Apurímac](man/figures/quinua-de-apurimac.svg) | `quinua-de-apurimac` |
-| **Mariposas de Manu** (3) | ![Mariposas de Manu](man/figures/mariposas-de-manu.svg) | `mariposas-de-manu` |
+| **Panacea prola** (3) | ![Panacea prola](man/figures/mariposas-de-manu.svg) | `mariposas-de-manu` |
 | **Máscaras de Paucartambo** (5) | ![Máscaras de Paucartambo](man/figures/mascaras-de-paucartambo.svg) | `mascaras-de-paucartambo` |
 | **Atardecer en Huacachina** (7) | ![Atardecer en Huacachina](man/figures/atardecer-en-huacachina.svg) | `atardecer-en-huacachina` |
 | **Fiesta de la Candelaria** (9) | ![Fiesta de la Candelaria](man/figures/fiesta-de-la-candelaria.svg) | `fiesta-de-la-candelaria` |
 | **Andenes de Moray** (3) | ![Andenes de Moray](man/figures/andenes-de-moray.svg) | `andenes-de-moray` |
-| **Retablo Ayacuchano Festivo** (8) | ![Retablo Ayacuchano Festivo](man/figures/retablo-ayacuchano-8.svg) | `retablo-ayacuchano-8` |
-| **Máscara Saqra** (10) | ![Máscara Saqra](man/figures/mascara-saqra.svg) | `mascara-saqra` |
-| **Retablo Floral** (11) | ![Retablo Floral](man/figures/retablo-floral.svg) | `retablo-floral` |
-| **Pedrería de la Diablada** (12) | ![Pedrería de la Diablada](man/figures/pedreria-de-la-diablada.svg) | `pedreria-de-la-diablada` |
+| **Máscaras de San Pedro, Cusco** (10) | ![Máscaras de San Pedro, Cusco](man/figures/mascara-saqra.svg) | `mascara-saqra` |
+| **Diablada de Puno** (12) | ![Diablada de Puno](man/figures/pedreria-de-la-diablada.svg) | `pedreria-de-la-diablada` |
 | **Collpa de Tambopata** (13) | ![Collpa de Tambopata](man/figures/collpa-de-tambopata.svg) | `collpa-de-tambopata` |
 
 ### Sequential

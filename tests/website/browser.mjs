@@ -27,7 +27,14 @@ try {
 
   await page.goto(url,{waitUntil:"domcontentloaded"});
   await page.locator("#cards button.card").first().waitFor();
-  assert.equal(await page.locator("#cards button.card").count(),44);
+  assert.equal(await page.locator("#cards button.card").count(),41);
+  const galleryPhotos = page.locator("#cards .card img");
+  assert.equal(await galleryPhotos.count(),41);
+  await galleryPhotos.evaluateAll(images => Promise.all(images.map(img => {
+    img.loading = "eager";
+    return img.decode();
+  })));
+  assert.equal(await page.locator("#cards .source").filter({hasText:"Preview only"}).count(),0);
   await page.locator("#studioLink").click();
   await page.locator("#figure[src]").waitFor({state:"visible"});
   await page.locator("#figure").evaluate(img => img.decode());
@@ -97,8 +104,7 @@ try {
     ["categorical","mantos-paracas",3],
     ["categorical","textil-de-chinchero",4],
     ["categorical","vinicunca-estratos",4],
-    ["categorical","retablo-ayacuchano",4],
-    ["categorical","arte-chicha",3],
+    ["categorical","arte-chicha",8],
     ["categorical","polleras",5],
     ["categorical","shipibo-konibo",5],
     ["categorical","achiote",3],
@@ -117,9 +123,7 @@ try {
     ["categorical","atardecer-en-huacachina",7],
     ["categorical","fiesta-de-la-candelaria",9],
     ["categorical","andenes-de-moray",3],
-    ["categorical","retablo-ayacuchano-8",8],
     ["categorical","mascara-saqra",10],
-    ["categorical","retablo-floral",11],
     ["categorical","pedreria-de-la-diablada",12],
     ["categorical","collpa-de-tambopata",13],
     ["sequential","chinancocha",null],
@@ -139,8 +143,8 @@ try {
     ["binary","guacamayo-azul",null],
     ["binary","playa-roja",null]
   ];
-  assert.equal(released.length,44);
-  assert.match(await app.locator("#catalog_notice").innerText(),/44 palettes/);
+  assert.equal(released.length,41);
+  assert.match(await app.locator("#catalog_notice").innerText(),/41 palettes/);
   for(const [type,id,count] of released) {
     await verify(type,id,count);
     if(id==="polleras")
@@ -159,7 +163,7 @@ try {
   const dlHref = await app.locator(".download-link").getAttribute("href");
   assert.ok(dlHref && dlHref.endsWith("figures/categorical/mantos-paracas.svg"), "Download link must resolve to SVG");
   assert.equal(errors.length, 0, "Unexpected browser/network errors: " + errors.join(" | "));
-  console.log("All 44 package palettes verified in Chromium.");
+  console.log("All 41 package palettes verified in Chromium.");
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"build/browser-mobile.png",fullPage:true});
 } catch(error) {

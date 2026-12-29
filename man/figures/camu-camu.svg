@@ -2,13 +2,13 @@
   <title>Camu Camu</title>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0.0000%" stop-color="#F9CCD7"/>
-      <stop offset="16.6667%" stop-color="#E0A6A8"/>
-      <stop offset="33.3333%" stop-color="#C6817B"/>
-      <stop offset="50.0000%" stop-color="#AA5D50"/>
-      <stop offset="66.6667%" stop-color="#783F3A"/>
-      <stop offset="83.3333%" stop-color="#492325"/>
-      <stop offset="100.0000%" stop-color="#200611"/>
+      <stop offset="0.0000%" stop-color="#ECDAD2"/>
+      <stop offset="16.6667%" stop-color="#EBAE9B"/>
+      <stop offset="33.3333%" stop-color="#E48164"/>
+      <stop offset="50.0000%" stop-color="#DA4F23"/>
+      <stop offset="66.6667%" stop-color="#B4260F"/>
+      <stop offset="83.3333%" stop-color="#82051D"/>
+      <stop offset="100.0000%" stop-color="#54001D"/>
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="600" height="42" fill="url(#g)"/>

@@ -35,7 +35,8 @@ select{margin-left:8px}
 #filters,.tools{margin-block:28px}
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 22px}
 .card{display:block;width:100%;text-align:left;border:0;padding:0}
-.card img,.poster{width:100%;display:block;aspect-ratio:1.5;object-fit:cover}
+.card img,.poster{width:100%;display:block;aspect-ratio:1.5}
+.card img{object-fit:contain;background:#ebe9e1}
 .poster{display:flex}
 .poster span{flex:1}
 .source{text-align:left}

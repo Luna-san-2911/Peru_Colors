@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="42" viewBox="0 0 600 42">
-  <title>Máscara Saqra</title>
-  <rect x="0" y="0" width="60" height="42" fill="#7E9673"/>
-  <rect x="60" y="0" width="60" height="42" fill="#5B6856"/>
-  <rect x="120" y="0" width="60" height="42" fill="#D96C02"/>
-  <rect x="180" y="0" width="60" height="42" fill="#423842"/>
-  <rect x="240" y="0" width="60" height="42" fill="#A982A1"/>
-  <rect x="300" y="0" width="60" height="42" fill="#AA3E00"/>
-  <rect x="360" y="0" width="60" height="42" fill="#210002"/>
-  <rect x="420" y="0" width="60" height="42" fill="#7C5881"/>
-  <rect x="480" y="0" width="60" height="42" fill="#611702"/>
-  <rect x="540" y="0" width="60" height="42" fill="#040025"/>
+  <title>Máscaras de San Pedro, Cusco</title>
+  <rect x="0" y="0" width="60" height="42" fill="#BB0000"/>
+  <rect x="60" y="0" width="60" height="42" fill="#7490C3"/>
+  <rect x="120" y="0" width="60" height="42" fill="#DC6900"/>
+  <rect x="180" y="0" width="60" height="42" fill="#472361"/>
+  <rect x="240" y="0" width="60" height="42" fill="#3A785B"/>
+  <rect x="300" y="0" width="60" height="42" fill="#A44981"/>
+  <rect x="360" y="0" width="60" height="42" fill="#00483F"/>
+  <rect x="420" y="0" width="60" height="42" fill="#AD818D"/>
+  <rect x="480" y="0" width="60" height="42" fill="#5D0000"/>
+  <rect x="540" y="0" width="60" height="42" fill="#0F001B"/>
 </svg>

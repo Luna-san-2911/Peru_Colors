@@ -10,11 +10,12 @@ expect_error <- function(expr, pattern) {
     grepl(pattern, conditionMessage(e), fixed = TRUE))
 }
 cat <- peru_palettes(quiet = TRUE)
-stopifnot(nrow(cat) == 44L, !anyDuplicated(cat$id),
+stopifnot(nrow(cat) == 41L, !anyDuplicated(cat$id),
   identical(as.integer(table(factor(cat$type,
     levels = c("categorical","sequential","diverging","binary")))),
-    c(28L,6L,4L,6L)),
-  !any(c("maiz-morado","amazonia","helena") %in% cat$id))
+    c(25L,6L,4L,6L)),
+  !any(c("maiz-morado","amazonia","helena","retablo-ayacuchano",
+    "retablo-ayacuchano-8","retablo-floral") %in% cat$id))
 stopifnot(nrow(peru_palettes(type = "binary", quiet = TRUE)) == 6L)
 getcols <- function(name, type = NULL) {
   peru_palettes(name, type = type, preview = FALSE, quiet = TRUE)
@@ -126,15 +127,13 @@ if (isTRUE(nzchar(cairo_version, keepNA = TRUE))) {
 }
 stopifnot(nzchar(system.file("examples","publication-figures.R",package="perucolors")))
 
-# Every categorical size must preserve the reviewed color order at full capacity.
-for (n in 3:13) {
-  ids <- cat$id[cat$type == "categorical" & cat$colors == n]
-  stopifnot(length(ids) > 0L)
+# Every released categorical palette preserves its reviewed order at full capacity.
+for (id in cat$id[cat$type == "categorical"]) {
+  colours <- getcols(id)
+  n <- length(colours)
   df <- data.frame(x = seq_len(n), group = factor(seq_len(n)))
-  for (id in ids) {
-    plot <- ggplot(df, aes(x, x, colour = group)) + geom_point() + scale_color_peru(id)
-    stopifnot(identical(ggplot_build(plot)$data[[1]]$colour, getcols(id)))
-  }
+  plot <- ggplot(df, aes(x, x, colour = group)) + geom_point() + scale_color_peru(id)
+  stopifnot(identical(ggplot_build(plot)$data[[1]]$colour, colours))
 }
 stopifnot(identical(getcols("Ping\u00fcino de Humboldt"), getcols("pinguino-de-humboldt")))
 

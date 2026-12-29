@@ -84,13 +84,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:El_Condor_en_Vinicunca.jpg",
     "license": "by-sa/4.0"
   },
-  "retablo-ayacuchano": {
-    "author": "EduardoZambrano from Lima, Peru",
-    "source": "https://commons.wikimedia.org/wiki/File:Yawar_fiesta,_detalle_de_retablo_ayacuchano_(25646653098).jpg",
-    "license": "by-sa/2.0"
-  },
   "arte-chicha": {
-    "author": "Lucía Calderon Portugal from Lima, Perú",
+    "author": "Lucía Calderon Portugal",
     "source": "https://commons.wikimedia.org/wiki/File:Carteles_chicha.jpg",
     "license": "by-sa/2.0"
   },
@@ -121,7 +116,7 @@
   },
   "mariposas-de-manu": {
     "author": "desertnaturalist",
-    "source": "https://www.inaturalist.org/photos/239802059",
+    "source": "https://www.inaturalist.org/observations/140120240",
     "license": "cc-by"
   },
   "mascaras-de-paucartambo": {
@@ -135,13 +130,13 @@
     "license": "by/2.0"
   },
   "camu-camu": {
-    "author": "Fred Almeida2016",
-    "source": "https://commons.wikimedia.org/wiki/File:Camu-camu_-_Myrciaria_dubia.jpg",
-    "license": "by-sa/4.0"
+    "author": "Seig",
+    "source": "https://www.inaturalist.org/observations/62231326",
+    "license": "cc-by"
   },
   "lucuma": {
-    "author": "Amy",
-    "source": "https://www.inaturalist.org/photos/234534681",
+    "author": "capacoscar",
+    "source": "https://www.inaturalist.org/observations/264047929",
     "license": "cc-by"
   },
   "queuna": {
@@ -150,9 +145,9 @@
     "license": "cc-by"
   },
   "papa-morada": {
-    "author": "George Chernilevsky",
-    "source": "https://commons.wikimedia.org/wiki/File:Potato_flowers_2016_G1.jpg",
-    "license": "PD"
+    "author": "Ligarda-Samanez et al. (2023), Figure 1B",
+    "source": "https://www.mdpi.com/2304-8158/12/13/2511",
+    "license": "by/4.0"
   },
   "colibri-maravilloso": {
     "author": "Thibaud Aronson",
@@ -179,16 +174,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:PBc119-Na_p%C3%B3%C5%82wyspie_Paracas.jpg",
     "license": "by-sa/4.0"
   },
-  "retablo-ayacuchano-8": {
-    "author": "Josué Pariona",
-    "source": "https://commons.wikimedia.org/wiki/File:Artesan%C3%ADas_de_la_regi%C3%B3n_de_Ayacucho.jpg",
-    "license": "by-sa/4.0"
-  },
-  "retablo-floral": {
-    "author": "Josué Pariona",
-    "source": "https://commons.wikimedia.org/wiki/File:Artesan%C3%ADas_de_la_regi%C3%B3n_de_Ayacucho.jpg",
-    "license": "by-sa/4.0"
-  },
   "achiote": {
     "author": "Gilmergng",
     "source": "https://commons.wikimedia.org/wiki/File:Bixa_Orellana.jpg",
@@ -202,6 +187,21 @@
   "fiesta-de-la-candelaria": {
     "author": "Hee.nanda",
     "source": "https://commons.wikimedia.org/wiki/File:Ornamento_con_figura_de_toros_que_llevan_los_varones_en_la_danza_Waca_Waca.jpg",
+    "license": "by-sa/4.0"
+  },
+  "atardecer-en-huacachina": {
+    "author": "Kevo287 (Wikimedia Commons)",
+    "source": "https://commons.wikimedia.org/wiki/File:Atardecer_en_Huacachina.jpg",
+    "license": "by-sa/4.0"
+  },
+  "mascara-saqra": {
+    "author": "Pierre André Leclercq (Wikimedia Commons, Q97949455)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cusco.-_P%C3%A9rou_le_marche_San_Pedro_2011_(11).jpg",
+    "license": "by-sa/4.0"
+  },
+  "pedreria-de-la-diablada": {
+    "author": "Fotografie Wereldmuseum (Nationaal Museum van Wereldculturen), TM-4777-1a",
+    "source": "https://hdl.handle.net/20.500.11840/148093",
     "license": "by-sa/4.0"
   }
 }

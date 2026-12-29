@@ -2,13 +2,13 @@
   <title>Lúcuma</title>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0.0000%" stop-color="#E9DEB9"/>
-      <stop offset="16.6667%" stop-color="#E1B984"/>
-      <stop offset="33.3333%" stop-color="#D4944F"/>
-      <stop offset="50.0000%" stop-color="#C37015"/>
-      <stop offset="66.6667%" stop-color="#884D15"/>
-      <stop offset="83.3333%" stop-color="#512D12"/>
-      <stop offset="100.0000%" stop-color="#211006"/>
+      <stop offset="0.0000%" stop-color="#F7D69B"/>
+      <stop offset="16.6667%" stop-color="#F3B26F"/>
+      <stop offset="33.3333%" stop-color="#E58A00"/>
+      <stop offset="50.0000%" stop-color="#C76700"/>
+      <stop offset="66.6667%" stop-color="#9F5500"/>
+      <stop offset="83.3333%" stop-color="#60391C"/>
+      <stop offset="100.0000%" stop-color="#3F2114"/>
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="600" height="42" fill="url(#g)"/>
