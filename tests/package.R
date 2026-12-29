@@ -137,3 +137,6 @@ for (n in 3:13) {
   }
 }
 stopifnot(identical(getcols("Ping\u00fcino de Humboldt"), getcols("pinguino-de-humboldt")))
+
+stopifnot(identical(peru_palettes("quinua-de-ayacucho"),
+                    peru_palettes("quinua-de-apurimac")))

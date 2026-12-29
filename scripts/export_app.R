@@ -27,16 +27,17 @@ for(d in c("categorical","sequential","diverging","binary")) {
   stopifnot(dir.exists(src),file.copy(src,file.path(dest,"figures"),recursive=TRUE,overwrite=TRUE))
 }
 stopifnot(file.info(file.path(dest,"app.json"))$size < 500000L)
-# Keep the public root stable. Use location.replace for JS browsers (with a
-# noscript meta-refresh fallback) to avoid Back-button bounce or double navigation.
-writeLines(c("<!doctype html>",'<html lang="en"><head><meta charset="UTF-8">',
-  '<meta name="viewport" content="width=device-width, initial-scale=1">',
-  '<title>Peru Colors</title>',
-  sprintf('<noscript><meta http-equiv="refresh" content="0; url=./%s/"></noscript>',release),
-  sprintf('<link rel="canonical" href="./%s/">',release),
-  sprintf('<script>location.replace("./%s/");</script>',release),
-  '</head><body>',
-  sprintf('<a href="./%s/">Open the current Peru Colors gallery</a>',release),
-  '</body></html>'),"build/site/index.html",useBytes=TRUE)
+# The Spanish landing page and the explorer share a versioned catalog.
+assets <- list.files("scripts/site", full.names=TRUE)
+stopifnot(all(file.copy(assets[basename(assets) != "index.html"], dest, overwrite=TRUE)))
+photos <- jsonlite::read_json("scripts/site/credits.json")
+stopifnot(all(names(photos) %in% vapply(peru_catalog, function(p) p$id, "")),
+          all(file.exists(file.path(dest, paste0(names(photos), ".webp")))))
+data <- list(palettes=unname(read_manifest()$palettes), photos=photos)
+html <- readLines("scripts/site/index.html", encoding="UTF-8")
+html <- sub("RELEASE_PATH", release, html, fixed=TRUE)
+writeLines(enc2utf8(html), "build/site/index.html", useBytes=TRUE)
+writeLines(paste0("const catalog = ", jsonlite::toJSON(data, auto_unbox=TRUE), ";"),
+           file.path(dest,"catalog.js"),useBytes=TRUE)
 writeLines(release,"build/site/revision.txt")
 cat("Fresh Shinylive release:",release,"\n")

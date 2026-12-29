@@ -74,7 +74,7 @@ peru_catalog <- list(
     c("#4E5055", "#1096B3", "#001B56", "#272200", "#8F7B7A", "#005CAF"),
     "Pacific blues, turquoise water and coastal cliff shadows.",
     "Ica, Peru"),
-  palette_record("quinua-de-ayacucho", "Quinua de Apur\u00edmac", "categorical",
+  palette_record("quinua-de-apurimac", "Quinua de Apur\u00edmac", "categorical",
     c("#9E0011", "#000F0E", "#E95600", "#044E4C"),
     "Multicolored quinoa seed heads in Andean fields.",
     "Apurimac, Peru"),

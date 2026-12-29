@@ -26,13 +26,22 @@ try {
   });
 
   await page.goto(url,{waitUntil:"domcontentloaded"});
+  await page.locator("#cards button.card").first().waitFor();
+  assert.equal(await page.locator("#cards button.card").count(),44);
+  await page.locator("#studioLink").click();
+  await page.locator("#figure[src]").waitFor({state:"visible"});
+  await page.locator("#figure").evaluate(img => img.decode());
+  await page.locator("#panel").selectOption("0");
+  await page.locator("#pair img").last().evaluate(img => img.decode());
+  const script = await page.locator('script[src$="/site.js"]').evaluate(el=>el.src);
+  await page.goto(new URL(".",script).href,{waitUntil:"domcontentloaded"});
   // Shinylive runs its Shiny UI inside iframe.app-frame, not the outer shell.
   // FrameLocator follows the iframe across the service-worker startup reload.
   const app = page.frameLocator("#root iframe.app-frame");
   await app.locator("#type").waitFor({state:"visible",timeout:180000});
   const revision=(process.env.PERU_EXPECTED_REVISION||process.env.GITHUB_SHA||"local").slice(0,12);
   assert.ok(new URL(page.url()).pathname.endsWith("/v-"+revision+"/"),
-    "Root must open the current versioned release");
+    "Explorer must use the current versioned release");
   assert.equal((await app.locator("#site_revision").innerText()).trim(),revision,
     "The running app must be from this deployment");
   const handle = await page.locator("#root iframe.app-frame").elementHandle();
@@ -98,7 +107,7 @@ try {
     ["categorical","tucan-de-garganta-blanca",6],
     ["categorical","aguaje-de-loreto",5],
     ["categorical","mar-de-paracas",6],
-    ["categorical","quinua-de-ayacucho",4],
+    ["categorical","quinua-de-apurimac",4],
     ["categorical","mariposas-de-manu",3],
     ["categorical","mascaras-de-paucartambo",5],
     ["categorical","atardecer-en-huacachina",7],

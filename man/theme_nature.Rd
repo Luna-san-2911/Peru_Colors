@@ -53,9 +53,9 @@ theme_nature(base_size = 7, base_family = "Arial", line_width = 0.5,
   guarantee. Requirements may vary among Nature journals.
 }
 \references{
-  Nature research figure guide:
-  \url{https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/}
-  and \url{https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/}.
+  Nature Research Figure Guide. Preparing figures: our specifications.
+  Building and exporting figure panels.
+
 }
 \seealso{\code{\link{scale_color_peru}}, \code{\link{peru_palettes}}}
 \examples{

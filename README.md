@@ -65,7 +65,7 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 | **Tucán de Garganta Blanca** (6) | ![Tucán de Garganta Blanca](man/figures/tucan-de-garganta-blanca.svg) | `tucan-de-garganta-blanca` |
 | **Aguaje de Loreto** (5) | ![Aguaje de Loreto](man/figures/aguaje-de-loreto.svg) | `aguaje-de-loreto` |
 | **Mar de Paracas** (6) | ![Mar de Paracas](man/figures/mar-de-paracas.svg) | `mar-de-paracas` |
-| **Quinua de Apurímac** (4) | ![Quinua de Apurímac](man/figures/quinua-de-ayacucho.svg) | `quinua-de-ayacucho` |
+| **Quinua de Apurímac** (4) | ![Quinua de Apurímac](man/figures/quinua-de-apurimac.svg) | `quinua-de-apurimac` |
 | **Mariposas de Manu** (3) | ![Mariposas de Manu](man/figures/mariposas-de-manu.svg) | `mariposas-de-manu` |
 | **Máscaras de Paucartambo** (5) | ![Máscaras de Paucartambo](man/figures/mascaras-de-paucartambo.svg) | `mascaras-de-paucartambo` |
 | **Atardecer en Huacachina** (7) | ![Atardecer en Huacachina](man/figures/atardecer-en-huacachina.svg) | `atardecer-en-huacachina` |
@@ -133,10 +133,10 @@ scale_fill_peru("colibri-maravilloso", midpoint = 0)
 
 ### Native species
 
-The plant designs draw on [achiote](https://powo.science.kew.org/taxon/33335-2),
-[Puya raimondii](https://powo.science.kew.org/taxon/214666-2),
-[tumbo](https://powo.science.kew.org/taxon/675547-1) and
-[tarwi](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A504808-1).
+The plant designs draw on achiote (*Bixa orellana*), *Puya raimondii*,
+tumbo (*Passiflora tripartita*) and tarwi (*Lupinus mutabilis*).
+For taxonomy, see Royal Botanic Gardens, Kew, *Plants of the World Online*,
+under each scientific name.
 Animal designs feature the Andean bear, Humboldt penguin,
 [Ranitomeya fantastica](https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Dendrobatoidea/Dendrobatidae/Dendrobatinae/Ranitomeya/Ranitomeya-fantastica)
 and white-throated toucan. Colors combine the species and their surroundings.
@@ -167,7 +167,7 @@ For stable group assignments, explicitly set the discrete scale limits.
 ## Nature figure theme
 
 `theme_nature()` follows the
-[Nature research figure guide](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/).
+*Nature Research Figure Guide*, “Preparing figures: our specifications”.
 It works independently of the Peru Colors palettes, including with standard
 ggplot2 color scales.
 

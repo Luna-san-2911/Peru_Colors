@@ -25,6 +25,8 @@ resolve_palette <- function(name, type = NULL) {
   }
   catalog <- select_type(type)
   query <- normalize_name(name)
+  # Preserve the pre-release identifier in existing scripts.
+  if (query == "quinua-de-ayacucho") query <- "quinua-de-apurimac"
   ids <- vapply(catalog, function(p) p$id, character(1))
   labels <- vapply(catalog, function(p) p$name, character(1))
   match_id <- which(normalize_name(ids) == query)
