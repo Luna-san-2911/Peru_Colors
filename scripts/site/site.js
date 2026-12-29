@@ -12,7 +12,8 @@ function credit(p){
   const a=photos[p.id];
   if(!a)return "";
   const l=a.license;
-  if(l==="preview")return '<a href="'+a.source+'">Photo source ↗</a>';
+  if(l==="preview")return '<a href="'+a.source+'">Preview only · Photo source ↗</a>';
+  if(l.startsWith("cc-"))return '<a href="'+a.source+'">'+a.author+' · '+l.toUpperCase().replace("CC-","CC ")+' ↗</a> · Cropped';
   const license=l==="Pexels"?'<a href="https://www.pexels.com/license/">Pexels License</a>':l==="PD"?"Public domain":l==="CC0"?"CC0":
     '<a href="https://creativecommons.org/licenses/'+l+'/">CC '+l.toUpperCase().replace("/"," ")+'</a>';
   return '<a href="'+a.source+'">'+a.author+'</a> · '+license+' · Cropped';
