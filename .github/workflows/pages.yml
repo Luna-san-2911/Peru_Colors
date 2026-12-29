@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, instabox]
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -67,7 +67,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, instabox]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

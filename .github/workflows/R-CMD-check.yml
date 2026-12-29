@@ -12,7 +12,7 @@ permissions:
 jobs:
   package:
     name: ${{ matrix.os }} / R ${{ matrix.r }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ startsWith(matrix.os, 'ubuntu') && fromJSON('["self-hosted","instabox"]') || matrix.os }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -64,7 +64,7 @@ jobs:
             perucolors.Rcheck/00check.log
             perucolors.Rcheck/tests/
   name-availability:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, instabox]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
