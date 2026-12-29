@@ -1,16 +1,16 @@
-# Peru Colors
+<p align="center"><img src="man/figures/peru-mark.svg" width="56" alt="Map of Peru"></p>
+<h1 align="center">Peru Colors</h1>
+<p align="center">44 color palettes for scientific figures in R, inspired by Peru’s landscapes, wildlife and cultural traditions.</p>
+<p align="center"><a href="https://luna-san-2911.github.io/Peru_Colors/">Explore the collection</a> · <a href="#quick-start">Quick start</a> · <a href="#citation">Cite</a></p>
 
-**Peruvian color palettes & Nature figure styling for R**
+Use `perucolors` to map groups, gradients and deviations from a midpoint in
+**ggplot2**, or extract hex codes for other tools.
 
-[![R package checks](https://github.com/Luna-san-2911/Peru_Colors/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/Luna-san-2911/Peru_Colors/actions/workflows/R-CMD-check.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE.md)
-
-An R package inspired by the colors of Peru's landscapes, biodiversity and
-cultural heritage. Use the palettes on their own or combine them with
-`theme_nature()` for publication-ready scientific plots.
-
-**[Explore every palette in the interactive gallery](https://luna-san-2911.github.io/Peru_Colors/)** ·
-[Report an issue](https://github.com/Luna-san-2911/Peru_Colors/issues)
+Each palette is screened under normal vision and 12 simulated color vision
+conditions. Discrete colors must reach a pairwise CIEDE2000 distance of at
+least 15 and a contrast ratio of at least 3:1 against white. Gradients use
+separate tests. Check the final figure at print size and use labels or shapes
+where groups overlap.
 
 ## Installation
 
@@ -108,19 +108,9 @@ hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 | **Guacamayo Azul y Amarillo** | ![Guacamayo Azul y Amarillo](man/figures/guacamayo-azul.svg) | `guacamayo-azul` |
 | **Playa Roja** | ![Playa Roja](man/figures/playa-roja.svg) | `playa-roja` |
 
-The 44 palettes are artistic interpretations of Peruvian subjects. All 44
-pass a project-defined numerical screen covering normal vision and three
-simulated color vision deficiencies at four severities. This is **not** a
-universal accessibility guarantee. Background, transparency, mark size and
-adjacency affect readability; consider redundant shapes or labels in the final
-figure. Three additional designs are retained in the repository for refinement,
-but are not part of the installed catalog.
-
 For 6 to 13 groups, choose the design for your group count. For example,
 `scale_color_peru("collpa-de-tambopata")` supports 13 groups. Use opaque marks
-on white and add direct labels or shapes for dense figures. The discrete
-screen requires a minimum pairwise CIEDE2000 distance of 15 and at least
-3:1 contrast against white. These are project thresholds.
+on white and add direct labels or shapes for dense figures.
 
 Use sequential gradients for ordered values and diverging gradients for
 deviations around a meaningful reference. Outline pale fills on white.
@@ -219,9 +209,11 @@ See `?theme_nature` for details.
 
 ## Citation
 
+For a reference matching your installed version, run the following in R.
+
 ```r
 citation("perucolors")
 ```
 
-The package is distributed under the MIT license. A CRAN DOI will be linked
-after acceptance; no journal publication or endorsement is implied.
+The R package is MIT licensed. Website photographs retain their individual
+credits and licenses, listed alongside each photograph.

@@ -13,7 +13,7 @@ function credit(p){
   if(!a)return "";
   const l=a.license;
   if(l==="preview")return '<a href="'+a.source+'">Photo source ↗</a>';
-  const license=l==="PD"?"Public domain":l==="CC0"?"CC0":
+  const license=l==="Pexels"?'<a href="https://www.pexels.com/license/">Pexels License</a>':l==="PD"?"Public domain":l==="CC0"?"CC0":
     '<a href="https://creativecommons.org/licenses/'+l+'/">CC '+l.toUpperCase().replace("/"," ")+'</a>';
   return '<a href="'+a.source+'">'+a.author+'</a> · '+license+' · Cropped';
 }
@@ -91,8 +91,33 @@ function bounds(type){
 function renderFigure(){
   const p=find($("choice").value);
   history.replaceState(null,"","#studio/"+p.id);
-  $("colors").innerHTML=bar(p);
-  $("download").href=$("figure").src=base+p.figure_path;
+  $("colors").replaceChildren(...p.colours.map(hex=>{
+    const button=document.createElement("button");
+    button.style.setProperty("--color",hex);
+    button.textContent=hex;
+    button.title="Copy "+hex;
+    button.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(hex);
+        button.textContent="Copied";
+        setTimeout(()=>button.textContent=hex,1200);
+      }catch{prompt("Hex color",hex);}
+    };
+    return button;
+  }));
+  const discrete=["binary","categorical"].includes(p.type);
+  const data=discrete
+    ? 'data.frame(group = factor(seq_len('+p.colours.length+')), value = seq_len('+p.colours.length+'))'
+    : 'expand.grid(x = 1:40, y = 1:40)';
+  const mapping=discrete?'group, value, fill = group':
+    'x, y, fill = '+(p.type==="diverging"?"x - y":"x + y");
+  $("example").textContent=[
+    "library(ggplot2)", "library(perucolors)", "",
+    "df <- "+data, "ggplot(df, aes("+mapping+")) +",
+    discrete?"  geom_col() +":"  geom_tile() +",
+    '  scale_fill_peru("'+p.id+'") +', "  theme_nature()"
+  ].join("\n");
+  $("figure").src=base+p.figure_path;
   $("copy").textContent="Copy R code";
   options("panel",[["","Full figure"],...bounds(p.type).map((_,i)=>[i,"Panel "+String.fromCharCode(97+i)])]);
   options("other",palettes.filter(q=>q.type===p.type&&q!==p).map(q=>[q.id,q.name]));
@@ -126,6 +151,7 @@ function route(){
   options("type",[...(studio?[]:[["","All"]]),...Object.entries(types)],p?.type);
   filters(p);
   if(view==="#collection")$("collection").scrollIntoView();
+  else if(view==="#cite")$("cite").scrollIntoView();
   else if(view==="#install")$("install").scrollIntoView();
   else scrollTo(0,0);
 }
@@ -141,7 +167,7 @@ $("size").onchange=$("search").oninput=()=>filters();
 $("choice").onchange=renderFigure;
 $("panel").onchange=$("other").onchange=compare;
 $("copy").onclick=async()=>{
-  const code=find($("choice").value).r_code;
+  const code=$("example").textContent;
   try{await navigator.clipboard.writeText(code);$("copy").textContent="Copied";}
   catch{prompt("R code",code);}
 };

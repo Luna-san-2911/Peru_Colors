@@ -62,3 +62,14 @@ h1{font-size:clamp(38px,11.5vw,66px);overflow-wrap:anywhere}
 select{max-width:70vw}
 #pair{gap:6px}
 }
+
+#colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));row-gap:10px}
+#colors button{font:13px monospace;border:0;padding:0 0 8px}
+#colors button::before{content:"";display:block;height:52px;background:var(--color);margin-bottom:10px}
+#usage{margin-top:24px;border-block:1px solid #ccc;padding:14px 0}
+summary{cursor:pointer;font-size:18px}
+#usage pre{margin-bottom:0;line-height:1.55}
+#cite{margin-top:64px;scroll-margin:32px}
+#cite p{max-width:68ch}
+#cite a{text-decoration:underline}
+@media(max-width:380px){nav{font-size:12px}nav a:last-child{padding:6px}}

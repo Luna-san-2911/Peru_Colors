@@ -31,6 +31,10 @@ try {
   await page.locator("#studioLink").click();
   await page.locator("#figure[src]").waitFor({state:"visible"});
   await page.locator("#figure").evaluate(img => img.decode());
+  assert.equal(await page.locator("#colors button").count(),3);
+  assert.match(await page.locator("#example").innerText(),/scale_fill_peru\("mantos-paracas"\)/);
+  assert.equal(await page.locator("#workspace [download]").count(),0);
+  assert.match(await page.locator("#cite").textContent(),/citation\("perucolors"\)/);
   await page.locator("#panel").selectOption("0");
   await page.locator("#pair img").last().evaluate(img => img.decode());
   const script = await page.locator('script[src$="/site.js"]').evaluate(el=>el.src);
