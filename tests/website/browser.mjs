@@ -169,7 +169,8 @@ try {
     if(id==="polleras")
       await page.screenshot({path:"build/browser-desktop.png",fullPage:true});
     if(["polleras","chinancocha","vinicunca-divergente","playa-roja"].includes(id))
-      await app.locator("#gallery img").screenshot({path:"build/gallery-"+type+".png"});
+      // Shiny can replace the verified image while Playwright waits for layout.
+      await app.locator("#gallery").screenshot({path:"build/gallery-"+type+".png"});
   }
   await verify("categorical","mantos-paracas",3);
   // Smoke-check copy button (including rapid double-click) and download link.
