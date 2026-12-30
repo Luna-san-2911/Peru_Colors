@@ -4,10 +4,12 @@ Title: Peruvian Color Palettes and a Scientific Figure Theme
 Version: 0.1.0
 Authors@R: person("Pablo", "Luna-Rodriguez",
     email = "plunarodriguez@ufl.edu", role = c("aut", "cre", "cph"))
-Description: Provides original color palettes inspired by Peruvian landscapes,
+Description: Provides 41 original color palettes inspired by Peruvian landscapes,
     biodiversity and cultural heritage for categorical, binary, sequential
     and diverging data. Palettes are screened for perceptual separation,
-    contrast and gradient behavior under simulated color vision deficiencies.
+    contrast and gradient behavior under simulated color vision deficiencies
+    using the model of Machado, Oliveira and Fernandes (2009)
+    <doi:10.1109/TVCG.2009.113>.
     Includes discrete and continuous scales for 'ggplot2', a palette
     browser with color codes and swatches, and an independent plot theme
     informed by the figure preparation guidance of 'Nature'.
