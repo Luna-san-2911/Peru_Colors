@@ -33,6 +33,13 @@ stat_plots <- function(colours) {
     geom_vline(xintercept=0,colour="#777777",linetype=2,linewidth=lw(.5))+
     geom_segment(aes(x=0,xend=effect,yend=reorder(trait,effect)),linewidth=lw(.8))+
     geom_point(size=1.4)+manual(colours,g)
+  # Leave room for 6 pt tick text in the 38 mm gallery row. Thin ticks
+  # in effect-size order while keeping every trait on the discrete scale.
+  if(nrow(d$effects)>12L) {
+    lol <- lol+labs(y="Trait ID")+scale_y_discrete(
+      breaks=function(traits) traits[seq.int(1L,length(traits),by=ceiling(length(traits)/12))],
+      labels=function(traits) sub("^Trait ","",traits))
+  }
   list(pca=pca,bar=bar,density=dens,line=line,box=box,lollipop=lol)
 }
 categorical_plots <- function(colours) {

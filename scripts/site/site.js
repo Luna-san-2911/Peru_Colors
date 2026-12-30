@@ -120,16 +120,29 @@ function renderFigure(){
   ].join("\n");
   $("figure").src=base+p.figure_path;
   $("copy").textContent="Copy R code";
-  options("panel",[["","Full figure"],...bounds(p.type).map((_,i)=>[i,"Panel "+String.fromCharCode(97+i)])]);
-  options("other",palettes.filter(q=>q.type===p.type&&q!==p).map(q=>[q.id,q.name]));
+  // Categorical figures simulate data separately for each number of groups.
+  const alternatives=palettes.filter(q=>q!==p&&q.type===p.type&&
+    (p.type!=="categorical"||q.colours.length===p.colours.length));
+  const hasAlternatives=alternatives.length>0;
+  const panels=hasAlternatives?bounds(p.type).map((_,i)=>[i,"Panel "+String.fromCharCode(97+i)]):[];
+  options("panel",[["","Full figure"],...panels]);
+  options("other",alternatives.map(q=>[q.id,q.name]));
+  $("panel").disabled=!hasAlternatives;
+  const unavailableMessage=p.type==="categorical"
+    ? `No other categorical palette has ${p.colours.length} colors.`
+    : `No other ${types[p.type].toLowerCase()} palette is available.`;
+  const status=$("comparison-status");
+  status.hidden=hasAlternatives;
+  status.textContent=hasAlternatives?"":unavailableMessage;
   compare();
 }
 function compare(){
   const panel=$("panel").value;
-  $("figure").hidden=panel!=="";
-  $("other").hidden=panel==="";
+  const active=panel!==""&&$("other").value!=="";
+  $("figure").hidden=active;
+  $("other").hidden=!active;
   $("pair").replaceChildren();
-  if(panel==="")return;
+  if(!active)return;
   for(const id of ["choice","other"]){
     const p=find($(id).value);
     const [x,y,w,h]=bounds(p.type)[panel];
