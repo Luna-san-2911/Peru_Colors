@@ -1,6 +1,6 @@
 <p align="center"><img src="man/figures/peru-mark.svg" width="56" alt="Map of Peru"></p>
 <h1 align="center">Peru Colors</h1>
-<p align="center">41 color palettes for scientific figures in R, inspired by Peru’s landscapes, wildlife and cultural traditions.</p>
+<p align="center">Color blind friendly palettes for scientific figures in R, inspired by Peru’s landscapes, wildlife and cultural traditions.</p>
 <p align="center"><a href="https://luna-san-2911.github.io/Peru_Colors/">Explore the collection</a> · <a href="#quick-start">Quick start</a> · <a href="#citation">Cite</a></p>
 
 Use `perucolors` to map groups, gradients and deviations from a midpoint in
