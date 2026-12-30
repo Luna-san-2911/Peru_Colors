@@ -1,28 +1,25 @@
-## R CMD check results
+## First submission of perucolors 0.1.0
 
-First submission of `perucolors` (0.1.0) to CRAN.
+The package provides 41 Peruvian color palettes, ggplot2 scales, and a
+scientific figure theme. The source tarball includes generated swatches and
+plotting examples. The photographs, gallery application, and proprietary
+fonts are excluded from the source tarball.
 
-### Local environment
-* Windows 11 x64, R 4.4.1 (ucrt)
-* `R CMD check --as-cran --no-manual` (remote incoming checks enabled):
-  0 errors | 0 warnings | 2 notes
-  * New submission.
-  * The system could not verify the current time during the future file
-    timestamps check. Pandoc was available. The PDF manual was not checked.
+## Package name
 
-### GitHub Actions (merged PR #5, commit `39b8a0c`)
-`R CMD check --as-cran --no-manual` (remote incoming checks disabled, with
-`pandoc` installed via `r-lib/actions/setup-pandoc@v2`) passed with
-0 errors | 0 warnings | 0 notes on:
-* `ubuntu-24.04` (R release 4.6.2 and R devel 4.7.0)
-* `windows-latest` (R release 4.6.2)
-* `macos-latest` (R release 4.6.2)
+The case-insensitive name check passed against active and archived CRAN
+packages and current Bioconductor package indices.
 
-The case-insensitive package name check against active and archived CRAN
-packages and current Bioconductor packages passed.
+## Checks on the upload tarball
 
-## Submission notes
-* License: `MIT + file LICENSE`.
-* Contains 44 numerically screened color palettes; no external images,
-  website assets, or proprietary font files are bundled in the source tarball.
-* No CRAN badge or DOI appears in `README.md` prior to acceptance.
+* Linux (Ubuntu 26.04, x86_64), R-devel (2026-12-28, r91183),
+  `R CMD check --as-cran` with remote incoming checks and both manuals:
+  0 errors, 0 warnings, 1 note (`New submission`).
+* Linux (Ubuntu 26.04, x86_64), R 4.6.2, `R CMD check --no-manual`:
+  0 errors, 0 warnings, 0 notes.
+* The package regression tests also passed on R 4.6.2 with the declared
+  minimum versions of ggplot2 (3.5.0) and scales (1.3.0).
+
+The tarball was built with `R CMD build` on R 4.6.2. The SHA-256 for
+`perucolors_0.1.0.tar.gz` is
+`8e3478a32b306a674cc3dd9b2ea61095257c856ca67695b531d5b5e23d2cfd58`.
