@@ -43,6 +43,19 @@ peru_scale <- function(aesthetics, name, type, discrete, reverse, midpoint,
       stop("midpoint must be a finite number.", call. = FALSE)
     rescale <- function(x, to = c(0, 1), from = range(x, na.rm = TRUE,
                                                      finite = TRUE)) {
+      if (all(is.finite(from)) && from[1L] == from[2L] &&
+          from[1L] != midpoint) {
+        # With the midpoint included, the constant is one half-range away.
+        # Use the half-range directly to avoid tolerance-based zero detection.
+        mid <- midpoint
+        half_range <- abs(from[1L] - mid)
+        if (is.infinite(half_range)) {
+          x <- x / 2
+          mid <- mid / 2
+          half_range <- abs(from[1L] / 2 - mid)
+        }
+        return((x - mid) / half_range * (diff(to) / 2) + mean(to))
+      }
       scales::rescale_mid(x, to = to, from = from, mid = midpoint)
     }
   } else rescale <- scales::rescale
