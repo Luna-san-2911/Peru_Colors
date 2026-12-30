@@ -10,8 +10,8 @@ peru_palettes(name = NULL, type = NULL, preview = interactive(),
   list all available palettes. Matching is case-insensitive.}
   \item{type}{Optional category: \code{"categorical"}, \code{"sequential"},
   \code{"diverging"} or \code{"binary"}. Also disambiguates a repeated name.}
-  \item{preview}{Logical; draw a palette swatch on the current graphics
-  device when a name is provided. Defaults to interactive sessions only.}
+  \item{preview}{Logical; draw a palette swatch when a name is provided.
+  Defaults to \code{interactive()}. See Details for device selection.}
   \item{quiet}{Logical; suppress the console listing and color codes.
   Set \code{preview = FALSE} as well for silent retrieval.}
 }
@@ -30,6 +30,14 @@ peru_palettes(name = NULL, type = NULL, preview = interactive(),
   \code{"vinicunca-estratos"} and \code{"vinicunca-divergente"}.
   Gradients are previewed using Lab interpolation. The returned colors are
   the original gradient anchors, not the interpolated preview.
+
+  Preview uses the active graphics device, including a file device opened
+  by the caller. With no active device, an interactive session can open
+  its default device if R recognizes it as interactive or it is RStudio's
+  plot device. Otherwise, the swatch is skipped and the colors are still
+  returned. To save a swatch in a script, open a device with an explicit
+  filename, call \code{peru_palettes(..., preview = TRUE)}, and close the
+  device with \code{grDevices::dev.off()}.
 
   Included palettes passed a numerical screening under normal vision and
   simulated protan, deutan and tritan deficiencies at severities of

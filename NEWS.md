@@ -3,6 +3,8 @@
 * Introduces the initial R package with 41 screened palettes and their
   Peruvian inspiration descriptions.
 * Adds `peru_palettes()`, `scale_color_peru()` and `scale_fill_peru()`.
+* Preserves the direction of change for constant data on diverging scales.
+  Documents shared limits and explicit missing-value marks for scientific figures.
 * Adds the independent `theme_nature()` figure theme with Arial typography.
 * Keeps the interactive gallery on GitHub Pages; website dependencies and
   generated assets are excluded from the source package.

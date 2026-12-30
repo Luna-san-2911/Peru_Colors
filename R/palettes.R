@@ -80,8 +80,7 @@ draw_palette <- function(p) {
   gradient <- p$type %in% c("sequential", "diverging")
   swatches <- if (gradient) peru_gradient(colours, 256L) else colours
   n <- length(swatches)
-  # Restore any settings changed by this function; never open a new named
-  # device or write a file in the user's working directory.
+  # Restore the settings changed on the active device.
   old <- graphics::par(mar = c(2.5, 0.7, 2.5, 0.7))
   on.exit(graphics::par(old), add = TRUE)
   graphics::plot.new()
@@ -118,6 +117,15 @@ peru_palettes <- function(name = NULL, type = NULL, preview = interactive(),
     cat(p$name, " (", p$type, ")\n", p$inspiration, "\n", sep = "")
     print(palette_codes(p$colours), row.names = FALSE)
   }
-  if (preview) draw_palette(p)
+  if (preview) {
+    # par() opens the default device on its own, which can create Rplots.pdf.
+    # Open a default device only when it is a recognized interactive device.
+    if (grDevices::dev.cur() == 1L && interactive() &&
+        (identical(getOption("device"), "RStudioGD") ||
+         isTRUE(grDevices::dev.interactive(orNone = TRUE)))) {
+      grDevices::dev.new()
+    }
+    if (grDevices::dev.cur() != 1L) draw_palette(p)
+  }
   invisible(p$colours)
 }

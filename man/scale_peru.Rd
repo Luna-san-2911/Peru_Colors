@@ -35,15 +35,31 @@ scale_fill_peru(name, type = NULL, discrete = NULL, reverse = FALSE,
 \details{
   Categorical and binary palettes use their original colors without
   recycling or generating additional colors. Asking for more groups than
-  the palette contains raises an error during scale training. Specify
-  consistent discrete limits when a group must retain the same color
-  across multiple figures.
+  the palette contains raises an error during scale training. To keep
+  group colors stable across figures, use the same vetted palette and
+  the same ordered vector of discrete \code{limits} in every figure.
+  Include groups absent from individual subsets so each group keeps
+  its place in the palette.
 
   Sequential and diverging gradients are interpolated in Lab color space.
   A diverging gradient places its central color at \code{midpoint},
-  including when the data range is asymmetric. Categorical and binary
-  palettes cannot be treated as continuous gradients, and diverging
-  palettes are not available as discrete scales. Ordered discrete
+  including when the data range is asymmetric. With automatic limits,
+  the largest distance from the midpoint to a trained endpoint sets
+  the gradient's extent on both sides. A constant below the midpoint
+  takes the left endpoint color, a constant above it takes the right
+  endpoint color, and a constant at the midpoint takes the center color.
+  Use the same symmetric \code{limits} and midpoint across figures when
+  equal offsets should have the same colors. If you use a transformation,
+  supply the limits in data units and choose them to be symmetric around
+  the midpoint in transformed coordinates.
+
+  With shared symmetric limits, the default out-of-bounds handler censors
+  finite values outside the limits to \code{NA}, which uses \code{na.value}.
+  Set \code{oob = scales::squish} to intentionally map those values to
+  the nearest limit and its endpoint color.
+
+  Categorical and binary palettes require discrete scales, and diverging
+  palettes require continuous scales. Ordered discrete
   sequential scales sample the darker 82 percent of the original
   gradient, using at most four levels.
 }

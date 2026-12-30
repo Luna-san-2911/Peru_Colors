@@ -71,6 +71,35 @@ for (id in cat$id[cat$type == "diverging"]) {
   shifted <- ggplot_build(hp + scale_fill_peru(id, midpoint = -1))$data[[1]]$fill
   stopifnot(toupper(default[2]) == center, toupper(shifted[1]) == center)
 }
+
+id <- "vinicunca-divergente"
+stops <- getcols(id)
+diverging_fill <- function(values, ...) {
+  tiles <- data.frame(x = seq_along(values), y = 1, value = values)
+  plot <- ggplot(tiles, aes(x, y, fill = value)) + geom_tile() +
+    scale_fill_peru(id, ...)
+  toupper(ggplot_build(plot)$data[[1]]$fill)
+}
+left <- stops[1L]
+center <- stops[(length(stops) + 1L) / 2L]
+right <- tail(stops, 1L)
+stopifnot(
+  identical(diverging_fill(c(-2, -2, NA)), c(left, left, "#808080")),
+  identical(diverging_fill(c(2, 2)), rep(right, 2L)),
+  identical(diverging_fill(c(0, 0)), rep(center, 2L)),
+  identical(diverging_fill(2, midpoint = 3, reverse = TRUE), right),
+  identical(diverging_fill(10, transform = "log10", midpoint = 2), left),
+  identical(diverging_fill(rep(NA_real_, 2L)), rep("#808080", 2L)),
+  identical(diverging_fill(1, midpoint = 1 + .Machine$double.eps), left),
+  identical(diverging_fill(.Machine$double.xmax,
+                           midpoint = -.Machine$double.xmax), right),
+  identical(diverging_fill(-2, limits = c(-4, 4)),
+            diverging_fill(c(-4, -2, 4))[2L]),
+  identical(diverging_fill(c(-5, 0, 5), limits = c(-4, 4)),
+            c("#808080", center, "#808080")),
+  identical(diverging_fill(c(-5, 0, 5), limits = c(-4, 4),
+                           oob = scales::squish), c(left, center, right))
+)
 sp <- ggplot(data.frame(x=1:4,y=1,value=factor(1:4)),aes(x,y,fill=value))+geom_tile()
 for (id in cat$id[cat$type == "sequential"]) {
   a <- ggplot_build(sp + scale_fill_peru(id, discrete = TRUE))$data[[1]]$fill

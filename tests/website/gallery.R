@@ -17,7 +17,7 @@ for(p in peru_catalog) {
   plots <- make_plots(p$type,p$colours,n_coverage=2500L)
   stopifnot(length(plots)==counts[p$type],
     identical(unname(vapply(plots,function(x)x$labels$title,character(1))),expected_titles[[p$type]]))
-  lapply(plots,ggplot_build)
+  built <- lapply(plots,ggplot_build)
   path <- file.path(gallery_root,figure_paths(p))
   stopifnot(all(file.exists(path)),all(file.info(path)$size>100L))
   svg <- readLines(path[1],warn=FALSE,encoding="UTF-8")
@@ -33,6 +33,17 @@ for(p in peru_catalog) {
   if(p$type=="categorical") {
     stopifnot(any(grepl(">Accessions</text>",text_lines,fixed=TRUE)),
       any(grepl(">Genome 3</text>",text_lines,fixed=TRUE)))
+  }
+  if(p$id=="collpa-de-tambopata") {
+    layers <- built$lollipop$data
+    stopifnot(nrow(plots$lollipop$data)==26L,nrow(layers[[2]])==26L,nrow(layers[[3]])==26L)
+    # Find the right-aligned integer ticks in the third panel of row two.
+    ticks <- grep("<text x='[0-9.]+' y='[0-9.]+' text-anchor='end'.*>[0-9]+</text>",text_lines,value=TRUE)
+    x <- as.numeric(sub(".* x='([0-9.]+)'.*","\\1",ticks))
+    y <- as.numeric(sub(".* y='([0-9.]+)'.*","\\1",ticks))
+    pt <- dim*72/25.4
+    y <- sort(y[x>pt[["width"]]*2/3 & y>pt[["height"]]*39/169 & y<pt[["height"]]*77/169])
+    stopifnot(length(y)>1L,length(y)<=12L,all(diff(y)>=6))
   }
   if(p$type=="sequential") stopifnot(!any(grepl("coverage",text_lines,ignore.case=TRUE)))
   if(p$type=="diverging") stopifnot(any(grepl("Coverage scatterplot",text_lines,fixed=TRUE)))

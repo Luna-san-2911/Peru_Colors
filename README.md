@@ -44,6 +44,13 @@ peru_palettes("Polleras")              # HEX, RGB, HSL and interactive swatch
 hex <- peru_palettes("Polleras", preview = FALSE, quiet = TRUE)
 ```
 
+Swatches use the active graphics device. If no device is open, preview draws
+only in interactive sessions with a recognized default device, including
+RStudio's. Otherwise, it returns the colors without drawing. In scripts,
+open a device such as `grDevices::pdf("swatch.pdf")` before calling
+`peru_palettes("Polleras", preview = TRUE)`, then close it with
+`grDevices::dev.off()`.
+
 ### Categorical
 
 | Palette | Colors | Palette ID |
@@ -173,25 +180,21 @@ The stroke width and tick length are package choices, not mandatory Nature
 values. Supply lowercase panel letters yourself, for example `labs(tag = "a")`.
 Keep ordinary text within Nature's 5–7 pt range at the final figure size.
 
-```r
-p <- ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
-  geom_point(size = 1.5) +
-  scale_color_peru("Mantos Paracas") +
-  labs(x = "Sepal length (cm)", y = "Petal length (cm)", tag = "a") +
-  theme_nature()
+The installed example builds a heatmap with shared symmetric limits,
+endpoint colors for values beyond those limits, and crosses for missing
+estimates. It also builds an iris PCA with validated species labels and
+fixed color and shape assignments across subsets.
 
-# Export at the final physical figure size (Nature single column).
-# Use a Cairo-capable R installation and an installed Arial font.
-ggsave("figure.pdf", p, device = grDevices::cairo_pdf,
+```r
+source(system.file("examples", "publication-figures.R", package = "perucolors"))
+ggsave("heatmap.pdf", heatmap_plot, device = grDevices::cairo_pdf,
        width = 89, height = 65, units = "mm")
 ```
 
-Arial is the default family, not a bundled font. Install it separately for
-final publication artwork and check the actual embedded font. A graphics
-device without Arial support (for example, the standard PDF device's
-built-in fonts) can require `theme_nature(base_family = "sans")` for a
-portable preview. A device may substitute another font; this is not a
-guarantee that the exported font is Arial.
+The example uses `theme_nature(base_family = "sans")` for portability.
+Arial remains the theme default and is installed separately. PDF export
+here requires Cairo support. Cairo may substitute an installed font, so
+verify the font name and embedding in the exported PDF.
 
 Nature's main-figure sizes are 89 mm (single column) or 183 mm (double
 column), with a maximum height of 170 mm. Keep text and lines editable in
@@ -200,8 +203,6 @@ in the final export. A theme cannot control geometry sizes, axis ranges,
 panel composition, file dimensions, font embedding or raster resolution.
 Inspect the exported figure at its final size.
 
-The installed plotting template can be found with
-`system.file("examples", "publication-figures.R", package = "perucolors")`.
 See `?theme_nature` for details.
 
 ## Citation
